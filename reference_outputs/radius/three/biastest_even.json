@@ -1,0 +1,37 @@
+[
+ {
+  "name": "loop N-D-D*: g2=1g g3=0.5g gap2=3gap",
+  "fc": 7.715881882519323,
+  "frac_neg": 0.0,
+  "frac_viol": 0.0,
+  "max_ratio": 0.4290847832632611
+ },
+ {
+  "name": "loop N-D-D*: g2=1g g3=1g gap2=3gap",
+  "fc": 7.90309086463853,
+  "frac_neg": 0.26666666666666666,
+  "frac_viol": 0.0,
+  "max_ratio": 0.3377516438696286
+ },
+ {
+  "name": "loop N-D-D*: g2=2g g3=1g gap2=1.5gap",
+  "fc": 4.775477699100071,
+  "frac_neg": 0.41,
+  "frac_viol": 0.0,
+  "max_ratio": 0.41426502926960923
+ },
+ {
+  "name": "loop N-D-D*: g2=1g g3=1g gap2=6.3gap",
+  "fc": 8.258741754158228,
+  "frac_neg": 0.0,
+  "frac_viol": 0.0,
+  "max_ratio": 0.4331214110267972
+ },
+ {
+  "name": "loop N-D-D*: g2=1g g3=2g gap2=3gap",
+  "fc": 7.791663159919136,
+  "frac_neg": 0.9333333333333333,
+  "frac_viol": 0.0,
+  "max_ratio": 0.19340005140215646
+ }
+]

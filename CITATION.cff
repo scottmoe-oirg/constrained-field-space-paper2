@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the paper."
+title: "Reproducibility package: Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD"
+authors:
+  - family-names: Moerschbacher
+    given-names: Scott
+    affiliation: Open Inquiry Research Group
+  - family-names: Lee
+    given-names: Frank X.
+    affiliation: The George Washington University
+license: MIT
+doi: "10.5281/zenodo.24211517"
+repository-code: "https://github.com/scottmoe-oirg/constrained-field-space-paper2"
+version: "1.0.0"
+preferred-citation:
+  type: article
+  title: "Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD"
+  authors:
+    - family-names: Moerschbacher
+      given-names: Scott
+    - family-names: Lee
+      given-names: Frank X.
+  year: 2026

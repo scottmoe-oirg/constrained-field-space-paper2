@@ -1,0 +1,556 @@
+{
+ "description": "Machine-readable specification of the eleven models of App. G (paper 2), rebuilt from the definitions in\nradius/three/biastest_mp.py (models 1-6) and biastest_even.py (models 7-11), with each model's radius recomputed by ep.radius\nand compared with the stored f_c. Units: lattice units; H(f) = H0 + eta*f*M + diag(D1)*f + diag(D2)*f^2, eta = 0.001364.\nLevel 0 is the neutron. z(f) = field-even ground-state energy / (eta f)^2.",
+ "eta": 0.001364,
+ "gap_lattice": 0.11951795841209831,
+ "g": 5.247,
+ "fitted_338MeV_window_12_18": {
+  "g": 5.247090045837111,
+  "gap": 0.11951176225268523,
+  "mu": 0.005572575638578554,
+  "q": 0.0001372118654594211,
+  "e2": -5.342746980825523e-06
+ },
+ "node_sampling": {
+  "n_sets": 300,
+  "n_fields": "uniform integer in [2,5]",
+  "fields": "log-uniform in [0.05 f_c, 4 f_c]",
+  "seeds": {
+   "biastest_mp.py": 11,
+   "biastest_even.py": 13
+  }
+ },
+ "precision": "mpmath, 50 significant digits; E0 = lowest eigenvalue (mp.eigsy); z(0) at f = 1e-18 f_c",
+ "weights": "exact Lagrange weights at x = 0 for the drawn x_i = f_i^2",
+ "criterion": "|b| <= prod_i u_i/(1+u_i), u_i = (f_i/f_c)^2",
+ "radius_method": "nearest exceptional point on the ground-state sheet: roots of the discriminant of det(H(f)-E) in f, from FFT sampling on |f| = 10 and Newton polishing; each root kept only if continuing E0 along the ray s*f_star, s in [0,1], ends on one of the two coalescing eigenvalues (4000 steps); f_c = smallest |f_star| kept (ep.py)",
+ "excluded": "two loop models evaluated on E0(+f) without the field-even average (stored in biastest_mp.json as \"D-D* coupling ...\"); their field-odd part violates the bound and does not describe the field-even shift",
+ "models": [
+  {
+   "id": 1,
+   "name": "two-level",
+   "family": "two-level",
+   "H0": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247
+    ],
+    [
+     5.247,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_mp.py",
+   "stored_name": "two-level",
+   "f_c": 8.349831967387193,
+   "f_c_stored": 8.349831967387193,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.40334964665009443
+  },
+  {
+   "id": 2,
+   "name": "star: second level 6.3 gap, coupling g",
+   "family": "star",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.7529631379962193
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247
+    ],
+    [
+     5.247,
+     0,
+     0
+    ],
+    [
+     5.247,
+     0,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_mp.py",
+   "stored_name": "star N-{D,D*}: g2=g, gap2=6.3gap",
+   "f_c": 8.016953461105595,
+   "f_c_stored": 8.016953461105595,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.3715290123756506
+  },
+  {
+   "id": 3,
+   "name": "star: second level 1.5 gap, coupling 2g",
+   "family": "star",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.17927693761814745
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     10.494
+    ],
+    [
+     5.247,
+     0,
+     0
+    ],
+    [
+     10.494,
+     0,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_mp.py",
+   "stored_name": "star N-{D,D*}: g2=2g, gap2=1.5gap",
+   "f_c": 4.909280921129274,
+   "f_c_stored": 4.909280921129274,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.3922350030863479
+  },
+  {
+   "id": 4,
+   "name": "star: neutron + three levels at gap, 3 gap, 5 gap; couplings g, g, g/2",
+   "family": "star",
+   "H0": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0.3585538752362949,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0.5975897920604916
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247,
+     2.6235
+    ],
+    [
+     5.247,
+     0,
+     0,
+     0
+    ],
+    [
+     5.247,
+     0,
+     0,
+     0
+    ],
+    [
+     2.6235,
+     0,
+     0,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_mp.py",
+   "stored_name": "star, 4 levels",
+   "f_c": 7.557776251933082,
+   "f_c_stored": 7.557776251933082,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.46501699207520497
+  },
+  {
+   "id": 5,
+   "name": "two-level with diagonal f^2 terms (fitted, 338 MeV, Delta window 12:18)",
+   "family": "two-level+diag",
+   "H0": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951176225268523
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247090045837111
+    ],
+    [
+     5.247090045837111,
+     0
+    ]
+   ],
+   "D1": [
+    0,
+    0
+   ],
+   "D2": [
+    0.0001372118654594211,
+    -5.342746980825523e-06
+   ],
+   "spin_average": false,
+   "script": "biastest_mp.py",
+   "stored_name": "two-level, diagonal f^2 terms only (q, e2), no spin",
+   "f_c": 9.190439747437182,
+   "f_c_stored": 9.190439747437182,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.5286196782914464
+  },
+  {
+   "id": 6,
+   "name": "measured model: spin splitting +-mu f, diagonal f^2 terms, averaged over spin sets (fitted, 338 MeV, window 12:18)",
+   "family": "measured",
+   "H0": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951176225268523
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247090045837111
+    ],
+    [
+     5.247090045837111,
+     0
+    ]
+   ],
+   "D1": [
+    0.005572575638578554,
+    0
+   ],
+   "D2": [
+    0.0001372118654594211,
+    -5.342746980825523e-06
+   ],
+   "spin_average": true,
+   "script": "biastest_mp.py",
+   "stored_name": "measured model, spin-averaged (production)",
+   "f_c": 8.202512953047258,
+   "f_c_stored": 8.202512953047258,
+   "frac_negative_bias": 0.9333333333333333,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.31679716533135366
+  },
+  {
+   "id": 7,
+   "name": "loop: second level 3 gap, N-coupling 1g, Delta-coupling 0.5g",
+   "family": "loop",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.3585538752362949
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247
+    ],
+    [
+     5.247,
+     0,
+     2.6235
+    ],
+    [
+     5.247,
+     2.6235,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_even.py",
+   "stored_name": "loop N-D-D*: g2=1g g3=0.5g gap2=3gap",
+   "f_c": 7.715881882519323,
+   "f_c_stored": 7.715881882519323,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.4290847832632611
+  },
+  {
+   "id": 8,
+   "name": "loop: second level 3 gap, N-coupling 1g, Delta-coupling 1g",
+   "family": "loop",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.3585538752362949
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247
+    ],
+    [
+     5.247,
+     0,
+     5.247
+    ],
+    [
+     5.247,
+     5.247,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_even.py",
+   "stored_name": "loop N-D-D*: g2=1g g3=1g gap2=3gap",
+   "f_c": 7.90309086463853,
+   "f_c_stored": 7.90309086463853,
+   "frac_negative_bias": 0.26666666666666666,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.3377516438696286
+  },
+  {
+   "id": 9,
+   "name": "loop: second level 1.5 gap, N-coupling 2g, Delta-coupling 1g",
+   "family": "loop",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.17927693761814745
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     10.494
+    ],
+    [
+     5.247,
+     0,
+     5.247
+    ],
+    [
+     10.494,
+     5.247,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_even.py",
+   "stored_name": "loop N-D-D*: g2=2g g3=1g gap2=1.5gap",
+   "f_c": 4.775477699100071,
+   "f_c_stored": 4.775477699100071,
+   "frac_negative_bias": 0.41,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.41426502926960923
+  },
+  {
+   "id": 10,
+   "name": "loop: second level 6.3 gap, N-coupling 1g, Delta-coupling 1g",
+   "family": "loop",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.7529631379962193
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247
+    ],
+    [
+     5.247,
+     0,
+     5.247
+    ],
+    [
+     5.247,
+     5.247,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_even.py",
+   "stored_name": "loop N-D-D*: g2=1g g3=1g gap2=6.3gap",
+   "f_c": 8.258741754158228,
+   "f_c_stored": 8.258741754158228,
+   "frac_negative_bias": 0.0,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.4331214110267972
+  },
+  {
+   "id": 11,
+   "name": "loop: second level 3 gap, N-coupling 1g, Delta-coupling 2g",
+   "family": "loop",
+   "H0": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0.11951795841209831,
+     0
+    ],
+    [
+     0,
+     0,
+     0.3585538752362949
+    ]
+   ],
+   "M": [
+    [
+     0,
+     5.247,
+     5.247
+    ],
+    [
+     5.247,
+     0,
+     10.494
+    ],
+    [
+     5.247,
+     10.494,
+     0
+    ]
+   ],
+   "D1": null,
+   "D2": null,
+   "spin_average": false,
+   "script": "biastest_even.py",
+   "stored_name": "loop N-D-D*: g2=1g g3=2g gap2=3gap",
+   "f_c": 7.791663159919136,
+   "f_c_stored": 7.791663159919136,
+   "frac_negative_bias": 0.9333333333333333,
+   "frac_bound_violated": 0.0,
+   "max_ratio_to_bound": 0.19340005140215646
+  }
+ ]
+}

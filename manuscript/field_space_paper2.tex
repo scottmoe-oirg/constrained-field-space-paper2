@@ -1,0 +1,910 @@
+\documentclass[aps,prd,reprint,nofootinbib,superscriptaddress]{revtex4-2}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx}
+\usepackage{placeins}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\newcommand{\Dl}{\Delta}
+\newcommand{\fc}{f_c}
+\newcommand{\dm}{\delta m}
+\begin{document}
+
+\title{Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD}
+
+\author{Scott Moerschbacher}
+\email{scott@openinquiryresearch.org}
+\affiliation{Open Inquiry Research Group, Monrovia, MD 21770, USA}
+
+\author{Frank X. Lee}
+\email{fxlee@gwu.edu}
+\affiliation{Physics Department, The George Washington University, Washington, DC 20052, USA}
+
+\date{\today}
+
+\begin{abstract}
+We study the extraction of magnetic polarizabilities from background-field lattice correlators with field-space estimators: fixed linear combinations of the energy shifts at several field strengths that cancel the $B^4$ and $B^6$ terms exactly, and weight-free null tests of the assumed field response. We apply them to the neutron on archival quenched correlators ($24^3\times48$, $\beta=6.0$, $m_\pi=338$--693~MeV) and draw three methodological conclusions. First, the stencils combine several fields at almost no cost in precision, and their null test exposes a spin-averaging artifact in the archival analysis recipe that roughly doubles the apparent $\beta_M$. Second, a plateau in the nucleon mass does not imply a plateau in the polarizability: the field-even shift keeps rising with Euclidean time, with a predominantly quadratic field dependence, and the field response of the $\Dl$ correlators supports its interpretation as field-induced mixing with the $\Dl^0$. We give tests for this effect: the $\Dl^0$ response and a charged-$\Dl$ control, where these decuplet correlators are computed alongside the nucleon, and neutron fits with the gap fixed. Third, correcting for the admixture requires transferring it from the $\Dl^0$ channel to the neutron; we show with mock data how this transfer can fail and how paired neutron-side fits detect the failure. As a worked example, a two-level correction with mock-based bias removal gives conditional estimates $\beta_n=3.24(26)^{+0.17}_{-0.20}(52)$ at $m_\pi=338$~MeV and $3.73(21)^{+0.17}_{-0.20}(60)$ at 693~MeV in units of $10^{-4}$~fm$^3$ (statistical, analysis systematic within the two-level time model, scale). The analysis errors do not include an unresolved dependence on the temporal model: neutron-only fits starting later lie higher, and the window pattern at 693~MeV is not reproduced by two of our three baseline mock models. The values are responses of this quenched, heavy-pion, single-volume setup with walls about 1~fm from the source, and are not extrapolated.
+\end{abstract}
+
+\maketitle
+
+%==========================================================================
+\section{Introduction}
+\label{sec:intro}
+The magnetic polarizability $\beta_M$ of a hadron is the $B^2$ coefficient of its energy in a uniform magnetic field,
+\begin{equation}
+E(B)=E(0)\mp\mu B-\tfrac12\,4\pi\beta_MB^2+\mathcal{O}(B^3),
+\label{eq:EB}
+\end{equation}
+and the background-field method computes it on the lattice by measuring hadron energies at several field strengths~\cite{Lee2005MagPol,Detmold2010Electric,Primer2014,Bignell2020LMP,Kabelitz2024Octet}. Four difficulties make the extraction harder than Eq.~(\ref{eq:EB}) suggests. The higher powers of $B$ are not small at the fields that can be used, and how strong a field is safe is usually decided case by case. The two spin states of a baryon move apart linearly in $B$, and any treatment that averages them before fitting mixes this splitting into the even response. The energy shift at finite Euclidean time need not be the asymptotic one. And for charged hadrons the center of mass couples to the field through Landau levels or, in a finite volume, through an orbital term.
+
+In a companion paper~\cite{Moerschbacher2026FieldSpace} we treated the extraction of field-response coefficients as linear estimation in field space: fixed stencils that cancel the higher powers of $B$ exactly, and weight-free null tests that check whether the response has the assumed form. There the target was the magnetic moment, the field-odd response. Here we apply the same estimators to the field-even response and the neutron magnetic polarizability, on the same quenched ensemble at six quark masses ($m_\pi=338$--693~MeV). The aim is methodological: to find out what the estimators and their tests reveal about the extraction, and which of the four difficulties above limit it. The neutron values we obtain are a worked example on an archival ensemble, not a determination at the physical point.
+
+The paper has two parts. Part~I (Sec.~\ref{sec:partI}) tests the estimators for the field-even sector: with injected signals of known size, with a full-pipeline bootstrap of the errors and null tests, and with mock ensembles that carry the real noise and correlations. As a supporting result it bounds the truncation error within the two-level $N\Dl$ model, where the reduced shift is a Stieltjes function of $B^2$ (Apps.~\ref{app:stieltjes} and \ref{app:error}); the bound is small compared with the other uncertainties. Part~II (Sec.~\ref{sec:partII}) applies them to the neutron. The null test exposes a spin-averaging artifact in the analysis recipe of the archival notebooks, which roughly doubles the apparent $\beta_M$ on these data and which a single strong field partly hides; the spin-resolved construction that avoids it is standard in recent background-field work~\cite{Primer2014,Bignell2018Landau,Bignell2020LMP,NPLQCD2015Magnetic,Kabelitz2024Octet}. With spin resolution, the production stencil (three fields) costs 0.6\% in precision relative to the weakest field alone. What remains is a slow rise of the effective polarizability with Euclidean time, consistent with a predominantly quadratic field dependence, which the $\Dl$ correlators support interpreting as field-induced mixing with the $\Dl^0$. A plateau in the nucleon mass therefore does not imply a plateau in the polarizability, and we give tests for this effect that use decuplet correlators computed alongside the nucleon, where they exist, and neutron fits with the gap fixed. Correcting for it requires transferring the admixture measured in the $\Dl^0$ channel to the neutron. We show with mock data how that transfer can fail, and how paired neutron-side fits detect the failure. As a worked example, the two-level correction with a mock-based bias removal gives conditional estimates
+$\beta_n=3.24(26)$ at $m_\pi=338$~MeV and $3.73(21)$ at 693~MeV, with analysis systematic errors of 0.17--0.20 within the two-level time model and a scale error of 16\%, in units of $10^{-4}$~fm$^3$. These errors do not include an unresolved dependence on the temporal model, which we describe in Sec.~\ref{sec:tbracket}, and the values carry the limitations of a quenched calculation at heavy pion masses in a single box with walls.
+
+Section~\ref{sec:setup} describes the ensemble and conventions, Sec.~\ref{sec:partI} the validation and Sec.~\ref{sec:partII} the neutron. Section~\ref{sec:discussion} compares with other calculations, and Sec.~\ref{sec:conclusions} summarizes.
+
+%==========================================================================
+\section{Lattice setup and conventions}
+\label{sec:setup}
+
+\subsection{Ensemble and background field}
+\label{sec:ensemble}
+
+We use the same archival quenched ensemble as Ref.~\cite{Moerschbacher2026FieldSpace}, and refer there for its provenance and for the reconstruction of the analysis chain. Briefly, it has the Wilson gauge action at $\beta=6.0$ on a $24^3\times48$ lattice, with Wilson valence quarks at six hopping parameters $\kappa$ (Table~\ref{tab:ensemble}). We set the scale with $a^{-1}=2.116$~GeV ($a=0.0933$~fm), as in Ref.~\cite{Moerschbacher2026FieldSpace}; the sensitivity of $\beta_M\propto a^3$ to this choice is part of the error budget (Sec.~\ref{sec:syst}). The neutron analysis uses the 992 configurations for which both the neutron and the proton correlators survive in the archive. The $\Dl^0$ correlators used in Sec.~\ref{sec:ndelta} are available on 871 configurations, 864 of them in common with the neutron.
+
+The background field couples to the valence quarks only. Each $y$-directed link carries the phase $\exp[iq\eta(x-x_0)]$ for a quark of charge $q$ (in units of $q_d=-e/3$, so $q=1$ for $d$ and $-2$ for $u$), with gauge origin $x_0=11$, which coincides with the $x$ coordinate of the source at $(11,11,11,0)$. The quark propagators are computed from an unsmeared point source at that site, and the baryon interpolators are local and unsmeared at the sink, summed over each time slice. The archived run parameters record the smearing options as off at both source and sink; the correlators were generated in 2010 and we have reconstructed these settings from the archived input files rather than from a run log. The four field strengths are
+\begin{equation}
+|eB|a^2=3\eta f,\qquad \eta=0.001364,\qquad f=1,2,4,8,
+\label{eq:field}
+\end{equation}
+so one field unit is $|eB|=0.0183$~GeV$^2$. As in Ref.~\cite{Moerschbacher2026FieldSpace}, the links of the valence Dirac operator that would cross the $x$, $y$ and $t$ boundaries are set to zero before the phases are applied, while $z$ stays periodic; the gauge configurations themselves are unchanged. The valence quarks therefore propagate in a $24\times24$ box in the $x$--$y$ plane, and only forward in time from the source at $t=0$. We refer to the removed $x$ and $y$ links as walls, without assuming textbook Dirichlet boundary conditions, and the usual flux-quantization condition of a periodic torus does not apply. The magnetic length $\ell_B=(|e|B)^{-1/2}$ is $15.6$, $11.1$, $7.8$ and $5.5\,a$ (1.46, 1.03, 0.73 and 0.52~fm) for $f=1,2,4,8$, against a distance of 11--12 sites from the source to the walls. The fields therefore probe different spatial regimes, and effects that appear mainly at $f=8$ may be boundary effects. The production estimator of Sec.~\ref{sec:stencils} does not use $f=8$.
+
+\begin{table*}[t]
+\centering
+\caption{Ensemble and conventions. The background field couples to the valence quarks only. The pion masses are those of Ref.~\cite{Moerschbacher2026FieldSpace}. $m_N$ and the gaps $\Dl=m_\Dl-m_N$ are from single-exponential fits to the zero-field neutron and $\Dl^0$ correlators (window 14:20) on the 864 common configurations, with jackknife errors. The gaps depend on the $\Dl$ window (12:18 gives 253 and 161~MeV at the end masses); the approximate splittings of 260 and 160~MeV quoted in Ref.~\cite{Moerschbacher2026FieldSpace} are plateau averages of effective masses.}
+\label{tab:ensemble}
+\begin{tabular}{ll}
+\toprule
+gauge action & Wilson, $\beta=6.0$, quenched\\
+lattice & $24^3\times48$; $x$- and $y$-boundary-crossing links removed\\
+configurations & 992 (neutron); 864 common with $\Dl^0$; jackknife bins of 8\\
+scale & $a^{-1}=2.116$~GeV ($a=0.0933$~fm)\\
+fields & $|eB|a^2=3\eta f$, $\eta=0.001364$, $f=1,2,4,8$; gauge origin $x_0=11$\\
+magnetic lengths & $\ell_B=15.6,\ 11.1,\ 7.8,\ 5.5\,a$\\
+reduced shift & $z_f=\dm_f/(\eta f)^2$; $\beta_M\,[10^{-4}\,{\rm fm}^3]=-0.013151\,z$\\
+stencils on $x=f^2$ & O6 $=(\tfrac{64}{45},-\tfrac49,\tfrac1{45},0)$; null vector $(-64,84,-21,1)$\\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lcccccc}
+\toprule
+$\kappa$ & 0.1567 & 0.1566 & 0.1565 & 0.1564 & 0.1562 & 0.1546\\
+$m_\pi$ (MeV) & 338 & 362 & 384 & 405 & 444 & 693\\
+$m_N$ (MeV) & 1146(10) & 1163(10) & 1180(9) & 1197(9) & 1230(9) & 1483(7)\\
+$\Dl$ (MeV) & 238(14) & 231(13) & 225(12) & 219(11) & 209(10) & 149(7)\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Spin-resolved field-even energy shift}
+\label{sec:spin}
+
+For each configuration, mass and field the archive holds the positive-parity nucleon correlator projected onto the two spin states, $C(t;B,s_{1,2})$. In a field the two states have energies $m\mp\mu B$ plus a field-even part, and reversing the field interchanges them. We combine correlators with the same energy into two spin-aligned sets,
+\begin{equation}
+\begin{split}
+C^a_f(t)&=\tfrac12\big[C(t;+B_f,s_1)+C(t;-B_f,s_2)\big],\\
+C^b_f(t)&=\tfrac12\big[C(t;+B_f,s_2)+C(t;-B_f,s_1)\big],
+\end{split}
+\label{eq:spinsets}
+\end{equation}
+and use $C_0(t)=\tfrac12[C(t;0,s_1)+C(t;0,s_2)]$ at zero field. (In the archive the raw \texttt{MINUS} tag is physical $+B$.) This is the spin-field aligned construction of Refs.~\cite{Primer2014,Bignell2018Landau,Bignell2020LMP,Kabelitz2024Octet}. Each set is a single tower of states if the lattice is symmetric under a rotation by $\pi$ about an axis in the $x$--$y$ plane; the walls and the source position (site 11 of 24) break this slightly, and we neglect the resulting admixture. The energy shift of each set is
+\begin{equation}
+\dm^a_f=+\mu B_f+\dm_f+\cdots,\qquad \dm^b_f=-\mu B_f+\dm_f+\cdots,
+\end{equation}
+so the field-even shift is $\dm_f=\tfrac12(\dm^a_f+\dm^b_f)$, with the odd terms cancelling exactly.
+
+Spin resolution matters. A spin-averaged correlator at fixed field is a sum of two exponentials with energies $E\pm\mu B$. Its effective energy contains $-\mu B\tanh(\mu Bt)\simeq-(\mu B)^2t$, a term that is even in $B$, proportional to $B^2$, and grows linearly with Euclidean time [Ref.~\cite{Moerschbacher2026FieldSpace}, Sec.~IV B]. Averaging over $\pm B$ does not remove it, and a fit to the spin-averaged correlator reads it as a polarizability. On these data it roughly doubles the apparent $\beta_M$ of the neutron: at the same field and window the factor is 1.9--2.2 (Sec.~\ref{sec:spinart}).
+
+Each shift $\dm^{a,b}_f$ comes from a correlated fit of $C_0$ and $C^{a,b}_f$ together over $t=14$--20, with parameters $(A,m,\dm,\delta A)$ and model $Ae^{-mt}$ for $C_0$ and $(A+\delta A)e^{-(m+\dm)t}$ for the field correlator. The $14\times14$ covariance includes the cross blocks between the zero-field and field correlators, which are correlated almost perfectly because the field is a small perturbation on the same gauge background. The fit therefore determines $\dm$ far more precisely than $m$. One consequence matters below: the error on $z_f$ is nearly independent of the field. At 338~MeV the single-field values of $\beta_M$ have errors 0.170, 0.167, 0.156 and 0.125 at $f=1,2,4,8$, although the signal $\dm_f$ grows by a factor of 64 over this range. Weak fields therefore cost little in precision: the strongest field is only about 25\% more precise than the weakest, although its signal is 64 times larger. There is no fit across fields: field space enters only through the linear estimators of Sec.~\ref{sec:stencils}.
+
+\subsection{Reduced shift and conversion to \texorpdfstring{$\beta_M$}{beta M}}
+\label{sec:conv}
+
+We define the reduced shift
+\begin{equation}
+z_f=\frac{\dm_f}{(\eta f)^2}
+\label{eq:zf}
+\end{equation}
+in lattice units. Up to normalization this is the even reduced response $z(B)$ of Ref.~\cite{Moerschbacher2026FieldSpace}, viewed as a function of $x=f^2\propto B^2$:
+\begin{equation}
+z(x)=c_0+c_1x+c_2x^2+c_3x^3+\cdots .
+\label{eq:zseries}
+\end{equation}
+With the field-even energy shift $\Delta E=-\tfrac12\,4\pi\beta_MB^2+\mathcal{O}(B^4)$ in Heaviside--Lorentz units ($e^2=4\pi\alpha$) and Eq.~(\ref{eq:field}), the zero-field limit $c_0$ is the $B^2$ coefficient, and
+\begin{equation}
+\begin{split}
+\frac{\beta_M}{a^3}&=-\frac{2\alpha}{9}\,c_0
+\quad\Longrightarrow\\
+\beta_M\,[10^{-4}\,{\rm fm}^3]&=K\,c_0,\qquad K\equiv-0.013151 .
+\end{split}
+\label{eq:conv}
+\end{equation}
+The archival analysis notebooks use 0.013047, from $a=0.093$~fm and $\alpha=1/137$; the two agree to 0.8\%. The same factor converts errors. No correlator at $B=0$ is ever divided by $B^2$: the zero-field limit in Eq.~(\ref{eq:zseries}) is a removable singularity, reached by the stencils of Sec.~\ref{sec:stencils} from nonzero fields only.
+
+\subsection{Scope: neutral hadrons}
+\label{sec:scope}
+
+We restrict this paper to the neutron. For a neutral hadron the field-even response contains no Landau levels and no coupling of the center-of-mass motion to the field. Its correlators are also exactly independent of the gauge origin: moving $x_0$ is a gauge transformation that multiplies the zero-momentum sink sum by $\exp[iQ\eta\delta(y_{\rm sink}-y_{\rm src})]$, which is trivial for $Q=0$ [Ref.~\cite{Moerschbacher2026FieldSpace}, App.~A]. On the 90 configurations of the historical sample of Ref.~\cite{Moerschbacher2026FieldSpace} that exist at two origins (at that sample's hopping parameters), the neutron correlators agree to $10^{-6}$.
+
+The proton shows why the restriction is needed. Its center of mass is charged. The field-space method does correctly report that no Landau regime is reached: a Laurent fit (Sec.~\ref{sec:stencils}) gives a $1/|B|$ coefficient of $0.03(17)$ in the units of $z_f$, against $3/(2M_pa\eta)\approx2000$ for a free lowest Landau level, because at these fields the walls, not the magnetic length, confine the center of mass. The same confinement makes the orbital energy analytic in $B^2$. It is then an ordinary $B^2$ term, indistinguishable in field space from the hadronic polarizability, and no choice of field weights separates the two. The proton therefore needs further input, such as several wall separations or a periodic box with quantized flux, and we defer it to future work.
+
+%==========================================================================
+\section{Field-space estimators for the field-even response}
+\label{sec:partI}
+
+\subsection{Stencils and null tests}
+\label{sec:stencils}
+
+A field-space estimator is a fixed linear combination $\hat c_0=\bm w\cdot\bm z=\sum_fw_fz_f$ of the four reduced shifts. Requiring $\sum_fw_fx_f^k=\delta_{k0}$ for $k=0,\dots,K$ removes the terms $c_1x,\dots,c_Kx^K$ of Eq.~(\ref{eq:zseries}) exactly. On $x_f=f^2=(1,4,16,64)$ this gives the hierarchy of Ref.~\cite{Moerschbacher2026FieldSpace},
+\begin{equation}
+\begin{split}
+&{\rm O2}=(1,0,0,0),\quad {\rm O4}=\big(\tfrac43,-\tfrac13,0,0\big),\\
+&{\rm O6}=\big(\tfrac{64}{45},-\tfrac49,\tfrac1{45},0\big),
+\end{split}
+\label{eq:stencils}
+\end{equation}
+and O8 on all four fields. O$n$ denotes the stencil that is exact when the energy shift is a polynomial in $B^2$ through $B^n$, that is, when $z$ is a polynomial in $x$ of degree $(n-2)/2$; its leading uncancelled term is $\mathcal{O}(B^n)$ in $z$ and $\mathcal{O}(B^{n+2})$ in the energy. O4 and O6 are one and two Richardson--Romberg steps in $B^2$, equivalently Lagrange extrapolation to $x=0$. O6 satisfies $\bm w\cdot\bm x=\bm w\cdot\bm x^2=0$ and $\bm w\cdot\bm x^3=64$, so $\hat c_0^{\rm O6}=c_0+64c_3+\cdots$. It is our production estimator. Its truncation error is bounded in Sec.~\ref{sec:trunc} and found negligible.
+
+The estimators are nearly free in precision. The four $z_f$ fluctuate almost as one: their correlations are 0.965--0.9999. The O6 error therefore exceeds the O2 (weakest-field) error by only 0.6\%.
+
+\paragraph{Null tests.} The vector $\bm n=(-64,84,-21,1)$, proportional to the third divided difference on $x_f$, annihilates $1$, $x$ and $x^2$. If the response is quadratic in $x$, $\bm n\cdot\bm z$ is consistent with zero. We test it with
+\begin{equation}
+T^2=\frac{(\bm n\cdot\bm z)^2}{\bm n^{\mathsf T}\Sigma_z\bm n},\qquad
+F=T^2\,\frac{J-q}{q(J-1)}\sim F(q,J-q),
+\label{eq:T2}
+\end{equation}
+with $q=1$, $J=124$ jackknife bins, and the Hotelling factor (which equals 1 for $q=1$) because the covariance $\Sigma_z$ of the $z_f$ is itself estimated. Applying Hotelling's distribution to a jackknife covariance is a heuristic, which the bootstrap of Sec.~\ref{sec:errcal} supports. The O4 test has $q=2$, with null vectors $(4,-5,1,0)$ and $(20,-21,0,1)$. These tests use no fitted weights. As in Ref.~\cite{Moerschbacher2026FieldSpace}, we read a passing test as ``not rejected'', not as proof that the model is adequate, and we calibrate its $p$-values in Sec.~\ref{sec:errcal}.
+
+On the neutron data the O4 test rejects at the five lighter masses ($p=4\times10^{-4}$ to $2\times10^{-6}$) and gives $p=0.018$ at 693~MeV, while the O6 test passes everywhere ($p=0.41$--0.88). The O4 null vectors annihilate $1$ and $x$, so they are blind to a pure $B^4$ term in the energy: the rejection shows that $z$ is not linear in $x$, i.e.\ that a term beyond $B^4$, from $B^6$ on, is resolved at the lighter masses. Removing it (O4 to O6) changes $\beta_M$ by only 1--2 parts in $10^5$ (relative) at the five lighter masses and $5\times10^{-7}$ at 693~MeV. The $B^4$ term itself is seen in the field dependence of the single-field values (Sec.~\ref{sec:single}); removing it (O2 to O4) moves $\beta_M$ by 0.25\% at 338~MeV (0.20--0.25\% across the masses).
+
+\paragraph{Laurent stencils.} A contribution that is not analytic in $B^2$, such as a Landau-level energy $\propto|B|$ (a $1/f$ term in $z_f$), cannot be removed by Eq.~(\ref{eq:stencils}). Adding the constraint $\sum_fw_f/f=0$ gives stencils that estimate $c_0$ while annihilating it: $(-\tfrac43,3,-\tfrac23,0)$, which also annihilates $x$, and $(-\tfrac83,\tfrac{22}3,-\tfrac{13}3,\tfrac23)$, which annihilates $1/f$, $f$ and $x$. A fit of $z_f=c_{-1}/f+c_0+c_1x$ to the four fields gives the $1/|B|$ coefficient $c_{-1}$ directly, a diagnostic of a Landau regime (Sec.~\ref{sec:scope}).
+
+\paragraph{Why not covariance-optimized weights.} With four fields and an O4 or O6 constraint, the remaining freedom could be used to minimize the variance (constrained GLS or BLUE~\cite{ValassiChierici2014}). Reference~\cite{Moerschbacher2026FieldSpace} showed that such weights acquire extreme leverage on omitted response modes: within an accepted model family optimization neither helps nor measurably hurts, but under misspecification it can fail badly. The injection tests below show such a failure on a known answer. We use fixed stencils throughout.
+
+\subsection{Injection tests}
+\label{sec:injection}
+
+An injection test asks whether the full analysis returns a known answer. For the fixed stencils and single fields it is a check of the code rather than of statistics: multiplying a correlator by $\exp(-\delta z\,\eta^2f^2t)$ shifts a single-exponential fit's $\dm$ by exactly $\delta z\,\eta^2f^2$ and leaves the correlated $\chi^2$ unchanged, so their recoveries are fixed by the stencil algebra. Only the covariance-weighted estimators, whose weights depend on the data, carry non-trivial information. We multiply every field correlator (both field signs and both spin sets) at field $f$ by $\exp(-\delta z_f\,\eta^2f^2t)$, rerun the production fits and jackknife unchanged, and compare the change in each estimator with what was injected. Because $C^a$ and $C^b$ receive the same factor, the spin splitting is untouched and only the field-even shift changes. All real noise, correlations and excited-state structure stay in place. With $z_{\rm inj}=-1/0.013151=-76.04$, which corresponds to $\Delta\beta_M=+1$, we use three scenarios:
+\begin{itemize}
+\item[S1:] pure $B^2$, $\delta z_f=z_{\rm inj}$;
+\item[S2:] $B^2+B^4+B^6$, $\delta z_f=z_{\rm inj}(1+0.5r_f+0.25r_f^2)$ with $r_f=x_f/64$, so that the $B^4$ and $B^6$ terms are 50\% and 25\% of the $B^2$ term at $f=8$;
+\item[S3:] $|B|$-type, $\delta z_f=z_{\rm inj}/f$, equal to S1 at $f=1$ but with no $B^2$ term, mimicking a non-analytic contribution such as a Landau term, or the strong-field regime of the spin-averaging artifact (whose weak-field form is a constant in $z_f$, Sec.~\ref{sec:spinart}).
+\end{itemize}
+The estimators are the single fields, the fixed stencils, and covariance-weighted estimators with O4 or O6 constraints whose weights are estimated from each data set's own covariance, as a correlated fit would do. Table~\ref{tab:injection} gives the recovered $\Delta\beta_M$.
+
+\begin{table*}[t]
+\centering
+\caption{Injection tests: recovered $\Delta\beta_M$ for an injected $\Delta\beta_M=+1$ ($10^{-4}$~fm$^3$). Fixed-stencil and single-field recoveries follow from the stencil algebra (see text) and have paired jackknife errors below $10^{-4}$. The covariance-weighted entries are ill-conditioned (weights up to about 650) and change by 1--7\% between equivalent implementations of the fits; we quote them to two digits, from the production fits. The last rows give the null-test statistics on the injected data, from fits converged to the exact $\chi^2$ minimum (App.~\ref{app:errors}); on the original data they are $T^2_{\rm O4}=17.0$ and 8.3 and $T^2_{\rm O6}=0.16$ and 0.68, the S1 and S2 values of $T^2_{\rm O6}$ by construction.}
+\label{tab:injection}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{$m_\pi=338$~MeV} & \multicolumn{3}{c}{$m_\pi=693$~MeV}\\
+Estimator & S1 & S2 & S3 & S1 & S2 & S3\\
+\midrule
+O6 & 1.0000 & 1.0000 & 1.206 & 1.0000 & 1.0000 & 1.206\\
+O8 & 1.0000 & 1.0000 & 1.215 & 1.0000 & 1.0000 & 1.215\\
+O4 & 1.0000 & 0.9998 & 1.167 & 1.0000 & 0.9998 & 1.167\\
+$f=1$ only & 1.0000 & 1.008 & 1.000 & 1.0000 & 1.008 & 1.000\\
+$f=4$ only & 1.0000 & 1.141 & 0.250 & 1.0000 & 1.141 & 0.250\\
+$f=8$ only & 1.0000 & 1.750 & 0.125 & 1.0000 & 1.750 & 0.125\\
+covariance-weighted, O4 & 1.00 & $-0.7$ & 190 & 1.00 & 0.54 & 21\\
+covariance-weighted, O6 & 1.00 & 1.00 & $-70$ & 1.00 & 1.00 & $-26$\\
+\midrule
+$T^2_{\rm O4}$ & 17.0 & $5.3\times10^2$ & $9.9\times10^6$ & 8.3 & $7.0\times10^2$ & $9.6\times10^6$\\
+$T^2_{\rm O6}$ ($p$) & 0.16 (0.69) & 0.16 (0.69) & $1.7\times10^6$ & 0.68 (0.41) & 0.68 (0.41) & $3.7\times10^6$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{S1: the code is linear.} Every estimator returns 1.0000, and the null statistics are unchanged from the original data. This confirms that the fits, the jackknife, the spin combination and the conversion are implemented consistently.
+
+\paragraph{S2: the stencils remove higher-order terms; the alternatives do not.} O6 and O8 recover 1.0000; O4 misses by $2\times10^{-4}$ because it does not cancel $B^6$. Single fields are biased by exactly what their weights predict: $+0.8\%$, $+3\%$, $+14\%$ and $+75\%$ at $f=1,2,4,8$. A stronger field gives a more precise-looking answer to the wrong question. The covariance-weighted O4 estimator returns about $-0.7$ at 338~MeV, the wrong sign: its weights, up to about 650, put enormous leverage on the omitted $B^6$ term. The O4 null test flags that term ($T^2\approx530$ and 700), and the O6 test correctly passes, since $B^6$ lies inside the O6 model; the covariance-weighted O6 estimator, whose model contains the injected terms, recovers them.
+
+\paragraph{S3: a specified non-analytic contamination is detected.} No stencil in $B^2$ can remove a $1/f$ term: S3 has no $B^2$ term, yet O6 returns 1.206 times the injected amplitude. The O6 null test rejects it with $T^2\sim10^6$. Scaling the S3 amplitude down, the test would still reach $T^2=10$ at an amplitude where the O6 error is 0.0015--0.0033, 1--2.5\% of the O6 statistical error. Its sensitivity comes from the same shared-configuration correlation that makes the cancellation nearly free. The covariance-weighted estimators are catastrophically wrong here (about 190 and $-70$ at 338~MeV), because their large weights amplify exactly the component the response model cannot describe. The test is specific to the injected shape. No test on four fields can detect every departure: adding $A\prod_{i}(1-x/x_i)$, with $x_i$ the four measured values of $f^2$, changes $z(0)$ by $A$ and none of the measured values. Contamination proportional to $B^2$ is invisible by construction, and is indistinguishable from $\beta_M$ itself. The null tests therefore establish agreement at the measured fields and sensitivity to specified alternatives; any statement about the extrapolation to zero field needs assumptions about the response.
+
+Within the assumed response family the stencils remove contamination exactly, by construction. Outside it, the null test detected the specific $1/f$ contamination of S3 well below the level at which it could matter; as discussed above, this does not extend to every departure from the family. The injection is deterministic: it tests the implementation and the sensitivity of the null test, not error coverage. Coverage is tested in Secs.~\ref{sec:errcal} and \ref{sec:mocks}.
+
+\subsection{Error calibration}
+\label{sec:errcal}
+
+Errors come from a jackknife over $J=124$ bins of 8 configurations. In each replica the temporal covariance is re-estimated and every fit is redone, so the noise of the covariance estimate is propagated. This differs from the magnetic-moment analysis of Ref.~\cite{Moerschbacher2026FieldSpace}, where the temporal covariance was held fixed and a nested jackknife was needed for the null tests. We validate the convention against a full-pipeline block bootstrap: 500 replicates, each resampling the 124 bins and rerunning the whole production analysis. Table~\ref{tab:errcal} and Fig.~\ref{fig:errcal} compare the conventions at the lightest and heaviest masses.
+
+\begin{table*}[t]
+\centering
+\caption{Error calibration of $\beta_{\rm O6}$ ($10^{-4}$~fm$^3$) and of the O6 null test, window 14:20. ``Fixed'': temporal covariance held at its full-sample value in every replica. ``Production'': re-estimated in every replica. ``Bootstrap'': 500-replicate full-pipeline block bootstrap. Coverage is that of the studentized bootstrap statistic about the full-sample estimate: it tests the error bar, not bias. Null statistics are from fits converged to $10^{-12}$ in $\dm$; their second digit is sensitive to the fit tolerance. The last column is the 95\% quantile of the bootstrap null statistic, against 3.92 for $F(1,123)$.}
+\label{tab:errcal}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccccc}
+\toprule
+$m_\pi$ & $\beta_{\rm O6}$ & $\sigma_{\rm fixed}$ & $\sigma_{\rm prod}$ & $\sigma_{\rm boot}$ & coverage 68/95\% & $T^2_{\rm fixed}$ ($p$) & $T^2_{\rm prod}$ ($p$) & $T_b^2$ 95\%\\
+\midrule
+338 & 2.467 & 0.166 & 0.171 & 0.164 & 0.71 / 0.95 & 0.33 (0.56) & 0.16 (0.69) & 1.58\\
+693 & 2.113 & 0.050 & 0.060 & 0.058 & 0.71 / 0.95 & 15.9 ($1.1\times10^{-4}$) & 0.68 (0.41) & 3.01\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig2_error_calibration.pdf}
+\caption{Error calibration at 338 and 693~MeV. Left: the error on $\beta_{\rm O6}$ from the fixed-covariance jackknife, the production jackknife and the full-pipeline bootstrap. Right: the spread of the O6 null contrast relative to its quoted error. Holding the temporal covariance fixed understates the null-contrast error by up to a factor of 4.8.}
+\label{fig:errcal}
+\end{figure*}
+
+\paragraph{The production errors are calibrated.} The bootstrap error agrees with the jackknife to within 4\%, the coverage of the studentized statistic about the full-sample value, a test of the error calibration rather than of bias, is nominal (0.71 and 0.95), and the bootstrap bias is at most $0.11\sigma$. Changing the bin size from 8 to 4 or 16 moves $\sigma$ by $\pm5\%$.
+
+\paragraph{The fixed-covariance convention must not be used for $\beta_M$.} It understates $\sigma_\beta$ by 3\% at 338~MeV and 16\% at 693~MeV, and the error of the null contrast by factors of 1.5 and 4.8. At 693~MeV it would reject O6 falsely ($p=1.1\times10^{-4}$). This is the lesson of Ref.~\cite{Moerschbacher2026FieldSpace}, more severe for field-even data.
+
+\paragraph{The production null test is conservative.} The bootstrap distribution of the null statistic lies inside $F(1,123)$ (95\% quantiles 1.58 and 3.01, against 3.92), and the bootstrap $p$-values, 0.58 and 0.36, are consistent with the production ones. At 338~MeV the bootstrap null contrast is heavy-tailed (kurtosis 10.5), but its robust spread matches the jackknife error, and the studentized statistic absorbs the tails.
+
+\subsection{Mock ensembles with real correlations}
+\label{sec:mocks}
+
+The injection tests check the implementation, and the bootstrap checks the production errors on the real data. Neither checks the estimators of Part~II, which combine the neutron with the $\Dl^0$ correlators, on data with a known answer and new noise realizations. For that we build mock ensembles.
+
+\paragraph{Design.} The truth is a Hamiltonian for each spin set and field: the neutron and the $\Dl^0$ coupled by the M1 transition, optionally with a third level, calibrated to the real data at 338, 444 and 693~MeV, with $\beta_{\rm true}=3.0$, 3.2 and 3.3. Applying O6 to its exact asymptotic levels reproduces $\beta_{\rm true}$ to better than 0.001. The noise is the real one: the per-configuration relative fluctuations of all inputs (both neutron spin sets, the $\Dl^0$ at zero field and in the field) on the 864 common configurations, with the 108 bins mixed by a random orthogonal matrix drawn from the Haar measure. This keeps the second moments of the fluctuations about the model, across times, fields, spin sets, neutron and $\Dl^0$, and the autocorrelation within bins, without duplicating configurations. Each mock's sample covariance about its own mean is smaller by the outer product of that mean's fluctuation, on average by the factor $1-1/J=0.991$ (App.~\ref{app:mocks}). The covariance is therefore not resampled: the mocks test the scatter of the estimators for essentially the real covariance, not the uncertainty in it. Because the mock truth has the same two-level structure as the correction, the mocks test the implementation and the finite-time and fit-window effects of the correction, not the model; M3 is the one departure from it. The mock errors match the real ones (median $\sigma$ 0.23 against 0.23 at 338~MeV, 0.15 against 0.17 at 693~MeV). We use three scenarios:
+\begin{itemize}
+\item[M1:] the exact two-level model, with no excited states;
+\item[M2:] neutron and $\Dl$ excited states added, from two-exponential fits to the zero-field correlators (gaps 1.48--1.66~GeV for the neutron and 1.21--1.33~GeV for the $\Dl$), so that a single-exponential $\Dl$ fit drifts as in the data;
+\item[M3:] M2 plus a third paramagnetic level coupled to the neutron only (gap 530~MeV, contributing $0.5\times10^{-4}$~fm$^3$ to $\beta$).
+\end{itemize}
+We generate 100 mocks per scenario and mass and run the estimators unchanged: the production O6 value (window 14:20), and the two-level value of Sec.~\ref{sec:ndelta}, with the coupling from $f=1,2,4$ and the $\Dl$ mass from the windows 14:20 and 12:18.
+
+\begin{table*}[t]
+\centering
+\caption{Mock ensembles, 100 mocks per entry: bias (mean minus truth, $10^{-4}$~fm$^3$) and coverage of the truth (fraction of mocks within $1\sigma$ / $1.96\sigma$; binomial uncertainty about $\pm0.05$). ``Two-level'' is the $N\Dl$-corrected estimator of Sec.~\ref{sec:ndelta} with the $\Dl$ mass window indicated; the coverage in square brackets is after the bias correction of Sec.~\ref{sec:syst}, which uses the mean of the M2 and M3 biases at each mass.}
+\label{tab:mocks}
+\footnotesize
+\begin{tabular}{rcccc}
+\toprule
+$m_\pi$ & scenario & production & two-level, $\Dl$ 14:20 & two-level, $\Dl$ 12:18\\
+\midrule
+338 & M1 & $-0.53$ (0.04/0.16) & $-0.07$ (0.63/0.93) [0.63/0.94] & $-0.06$ (0.63/0.94) [0.63/0.92]\\
+ & M2 & $-0.65$ (0.01/0.06) & $-0.13$ (0.59/0.88) [0.67/0.97] & $-0.18$ (0.56/0.86) [0.68/0.98]\\
+ & M3 & $-0.64$ (0.00/0.07) & $-0.12$ (0.72/0.94) [0.73/0.96] & $-0.19$ (0.57/0.89) [0.76/0.96]\\
+444 & M1 & $-0.69$ (0.00/0.00) & $-0.03$ (0.61/0.93) [0.60/0.95] & $-0.04$ (0.58/0.92) [0.51/0.88]\\
+ & M2 & $-0.81$ (0.00/0.00) & $-0.12$ (0.62/0.85) [0.70/0.96] & $-0.20$ (0.44/0.80) [0.73/0.97]\\
+ & M3 & $-0.84$ (0.00/0.00) & $-0.11$ (0.61/0.93) [0.70/0.96] & $-0.20$ (0.44/0.79) [0.71/0.97]\\
+693 & M1 & $-1.13$ (0.00/0.00) & $-0.03$ (0.60/0.93) [0.55/0.88] & $-0.03$ (0.63/0.89) [0.23/0.57]\\
+ & M2 & $-1.33$ (0.00/0.00) & $-0.13$ (0.48/0.83) [0.70/0.93] & $-0.29$ (0.20/0.51) [0.70/0.95]\\
+ & M3 & $-1.35$ (0.00/0.00) & $-0.16$ (0.45/0.81) [0.69/0.96] & $-0.32$ (0.12/0.49) [0.71/0.92]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Results.} Table~\ref{tab:mocks} summarizes them.
+\begin{itemize}
+\item \emph{The error bars describe the scatter.} For the two-level estimators the standard deviation of the mocks agrees with the median quoted error to within 10\% (ratio 0.91--1.09). This is a statement about the scatter at fixed covariance only; it says nothing about bias.
+\item \emph{In the exact model the correction is nearly unbiased.} In M1 the two-level value is biased by $-0.03$ to $-0.07$, 0.2--0.3$\sigma$, because the coupling comes out 1--3\% low: the neutron shift in the window 14:20 is not yet fully asymptotic.
+\item \emph{Excited $\Dl$ states bias it low.} In M2, $g$ comes out 4--6\% low and the 12:18 $\Dl$ fit overestimates the gap by 4--7\%. With the $\Dl$ window 14:20 the bias in M2 and M3 is $-0.11$ to $-0.16$ (at most $1.1\sigma$); with 12:18 it reaches $-0.32$ at 693~MeV, where the coverage collapses. A third level with a 530~MeV gap (M3) adds little, because it has decayed by $t\ge14$.
+\item \emph{After the bias correction the coverage is nominal} in M2 and M3 (0.67--0.76 at $1\sigma$, 0.92--0.98 at $1.96\sigma$, with binomial uncertainties of about $\pm0.05$). In M1, which has no excited states, the correction overshoots by 0.06--0.11 for the window 14:20, up to 1.5 times its quoted uncertainty; the data do show excited $\Dl$ states (Sec.~\ref{sec:ndelta}), so we base the correction on M2 and M3.
+\item \emph{The production value is biased by $-0.5$ to $-1.35$}, increasingly with the quark mass: it misses the part of the $N\Dl$ term that has not built up by the production window.
+\end{itemize}
+These results fix the conventions of Part~II: the $\Dl$ window 14:20 for central values, a bias correction equal to the mean M2/M3 bias, with an uncertainty that includes the M2--M3 spread and half the correction, and the window 12:18, with its own correction, as a systematic. Because the mock truth of M1--M3 has the structure of the correction, these scenarios do not test the two-level model; the stress tests below do, in part.
+
+\paragraph{Stress tests.} M1--M3 share the overlap structure that the correction assumes. We therefore add scenarios that break it, all built on M2 (50 mocks each at 338 and 693~MeV). M4 adds a second paramagnetic level coupled to the neutron only, at 1.5 times the $\Dl$ gap and contributing 0.5 to $\beta$; it is invisible to the $\Dl$ channel. M5--M10 let the excited states take part in the magnetic transitions: the neutron couples to the excited $\Dl$ with strength $rg$, and the excited nucleon to the $\Dl$ with strength $\pm rg$. Because each interpolator creates its own excited states, this changes the field-induced overlaps of App.~\ref{app:correction}, $(1+\kappa_N)^2$ and $(1+\kappa_\Dl)^2$, by factors of 0.5--1.9, without changing anything at zero field. In M7 and M8 the two overlaps change in the same direction; in M5, M6 ($|r|=0.3$) and M9, M10 ($|r|=0.15$) in opposite directions. A further 100 M2 mocks with new seeds at each mass test the bias correction on realizations it was not derived from. Table~\ref{tab:stress} gives the results. The bias correction validates on the new realizations, and M4 is recovered within $0.8\sigma$. The correction is robust when the two overlaps change together (M7, M8), but fails when they change in opposite directions, by $\pm0.4$--0.5 for M9, M10 and $\pm0.8$--1.0 for M5, M6, because it then transfers the wrong admixture to the neutron. This is the central model dependence of the result. The neutron-only fits of Sec.~\ref{sec:tbracket} detect such violations, and we use them to estimate the corresponding uncertainty.
+
+\begin{table}[t]
+\centering
+\caption{Stress tests of the bias-corrected two-level estimator ($\Dl$ window 14:20): bias after the correction ($10^{-4}$~fm$^3$), in units of the quoted error in parentheses, at 338 and 693~MeV, and coverage at $1\sigma/1.96\sigma$ at 693~MeV. $(1+\kappa)^2$: field-induced overlaps relative to the two-level model at $f=1$. ``M2 new'': 100 mocks with new seeds; others 50.}
+\label{tab:stress}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccc}
+\toprule
+ & $(1+\kappa_N)^2$ & $(1+\kappa_\Dl)^2$ & 338 & 693 & cov.\\
+\midrule
+M2 new & 1 & 1 & $+0.01\,(0.1)$ & $+0.04\,(0.2)$ & 0.77/0.99\\
+M4 & 1 & 1 & $-0.01\,(0.0)$ & $-0.14\,(0.8)$ & 0.48/0.90\\
+M7 & 1.5--1.9 & 1.4--1.6 & $+0.12\,(0.4)$ & $+0.03\,(0.1)$ & 0.60/0.92\\
+M8 & 0.5--0.8 & 0.7--0.8 & $+0.00\,(0.0)$ & $+0.03\,(0.2)$ & 0.72/0.98\\
+M9 & 0.8--0.9 & 1.3 & $+0.46\,(1.6)$ & $+0.51\,(2.6)$ & 0.02/0.24\\
+M10 & 1.3--1.5 & 0.9--1.0 & $-0.38\,(1.7)$ & $-0.49\,(3.2)$ & 0.04/0.12\\
+M5 & 0.5--0.8 & 1.4--1.6 & $+0.82\,(2.5)$ & $+0.94\,(4.1)$ & 0.00/0.00\\
+M6 & 1.5--1.9 & 0.7--0.8 & $-0.84\,(3.9)$ & $-0.98\,(6.9)$ & 0.00/0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Eigenvalue, not diagonal entry.} The measured neutron shift is the lowest eigenvalue of the two-level Hamiltonian and already contains the level repulsion from the $\Dl$. The diagonal entry $d$ follows from the eigenvalue $E$ as $d=E+w^2/(m_\Dl-E)$, with $w$ the transition matrix element, exactly for two levels. Placing $E$ itself on the diagonal would count the mixing twice; on exact-model mocks it makes the paramagnetic term 15--25\% too small.
+
+%==========================================================================
+\section{The neutron magnetic polarizability}
+\label{sec:partII}
+\subsection{Spin resolution and the archival recipe}
+\label{sec:spinart}
+
+The archival analysis notebooks for these data extract $\beta_M$ from the spin-averaged correlator, averaged over $\pm B$, at a single strong field ($f=8$), with a correlated fit of $C_0$ and $C_B$ in a symmetric window, 15:33 in production with a scan over 13 windows from 10:38 to 22:26. Modern calculations resolve the spin states~\cite{Primer2014,Bignell2018Landau,Bignell2020LMP,NPLQCD2015Magnetic,Kabelitz2024Octet}; the point of this section is what the null test shows about the archival recipe. We apply it to the same 992 configurations, with jackknife errors, so that only the method differs. Table~\ref{tab:recipes} and Fig.~\ref{fig:spinart} compare it with the spin-resolved analysis.
+
+\begin{table*}[t]
+\centering
+\caption{Neutron $\beta_M$ ($10^{-4}$~fm$^3$) on the same 992 configurations. Left block: the archival recipe (spin-averaged, $f=8$ alone, window 15:33) and its range over the recipe's 13 windows; the same field and window with spin-resolved correlators; and spin-averaged O6. Right block: spin-resolved single fields and O6 in the production window 14:20. The last column is the O6 null-test $p$-value of the spin-resolved production analysis, from fits converged to the exact $\chi^2$ minimum as in Tables~\ref{tab:injection} and \ref{tab:errcal}. The two recipe columns use the archival conversion factor 0.013047; all others use $K$ of Eq.~(\ref{eq:conv}).}
+\label{tab:recipes}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{r|cccc|ccccc}
+\toprule
+& \multicolumn{4}{c|}{window 15:33} & \multicolumn{5}{c}{spin-resolved, window 14:20}\\
+$m_\pi$ & recipe & recipe range & spin-res.\ $f{=}8$ & spin-avg.\ O6 & $f=1$ & $f=4$ & $f=8$ & O6 & $p_{\rm O6}$\\
+\midrule
+338 & 4.65(17) & 3.63--5.54 & 2.12(15) & 6.03(27) & 2.460(170) & 2.369(156) & 2.108(125) & 2.467(171) & 0.69\\
+444 & 4.45(11) & 3.45--5.27 & 2.14(10) & 5.73(17) & 2.383(111) & 2.298(102) & 2.056(84) & 2.388(111) & 0.73\\
+693 & 3.80(7) & 2.86--4.63 & 1.97(5) & 4.74(10) & 2.108(60) & 2.046(55) & 1.860(47) & 2.113(60) & 0.41\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig4_spin_artifact.pdf}
+\caption{The spin-averaging artifact. $\beta_M$ of the neutron against the start $t_0$ of the symmetric window $t_0$:$48-t_0$ used by the archival recipe, from spin-averaged (orange) and spin-resolved (blue) correlators, for the single field $f=8$ (squares) and for O6 (circles). The dotted line marks the recipe's production window, 15:33.}
+\label{fig:spinart}
+\end{figure*}
+
+The recipe gives 4.65(17) at 338~MeV and 3.80(7) at 693~MeV, and it changes by about $\pm20\%$ across its own windows. With spin-resolved correlators the same field and window give 2.12(15) and 1.97(5): spin-averaging alone inflates the result by a factor of 1.9--2.2. (Relative to the spin-resolved production values, 2.47(17) and 2.11(6), which also differ in field and window, the factor is 1.8--1.9.) The excess is the spin-averaging artifact of Sec.~\ref{sec:spin}: the apparent field-even shift $-\mu B\tanh(\mu Bt)$ of a spin-averaged correlator grows with $t$, so it grows with the window start. Part of the spread across windows has another origin: the spin-resolved values also rise with the window start, which is the Euclidean-time effect of Sec.~\ref{sec:time}.
+
+Field space diagnoses the artifact without any model of it. At fixed $t$ the term $\mu B\tanh(\mu Bt)$ is even and analytic in $B$, but its series in $B^2$ converges only for $|\mu Bt|<\pi/2$; at $f=8$ in the window 15:33, $\mu Bt$ reaches 0.7--1.6, so low-order truncation fails, and the O6 null test rejects every spin-averaged variant ($p<10^{-7}$ in both windows and at every mass), while it accepts every spin-resolved one ($p=0.26$--0.88). A single strong field, by contrast, partly hides the artifact. At $f=8$, $\tanh$ is already saturating, so the fake shift grows more slowly than $B^2$, and the spin-averaged value from $f=8$ alone (4.65) lies well below the spin-averaged O6 value (6.03). A single strong field can therefore look stable while being wrong, and only the comparison across fields exposes it.
+
+We compare recipes on the same data, and draw no conclusion about earlier published values.
+
+\subsection{Single fields versus stencils}
+\label{sec:single}
+
+The right block of Table~\ref{tab:recipes} isolates the field-space question. With spin resolution, the weakest field alone gives the same value and the same error as O6: it differs by $-0.3\%$ at 338~MeV and $-0.2\%$ at 693~MeV. This is the correlated zero-field subtraction of Sec.~\ref{sec:spin} at work, which keeps the error on $z_f$ nearly flat across fields. Stronger single fields are biased low, increasingly so: by about 1\% at $f=2$, 3--4\% at $f=4$ and 12--15\% at $f=8$, at every mass. This is the $B^4$ term, with higher terms contributing at $f=8$. (The O4 null test is blind to a pure $B^4$ term; it rejects at the lighter masses because of the terms beyond it, Sec.~\ref{sec:stencils}.) O4, O6 and O8 agree to $10^{-4}$: at the measured fields the $B^6$ and higher terms have no visible effect on the stencils (for what this does and does not imply about the extrapolation, see Sec.~\ref{sec:trunc}).
+
+The sign of the single-field bias is the one the $N\Dl$ response predicts: for a response of Stieltjes type, every single field underestimates $|c_0|$ (App.~\ref{app:stieltjes}). Its size is of the same order as the asymptotic two-level model gives, 6\% at $f=4$ and 19\% at $f=8$ with the radius of Sec.~\ref{sec:trunc}; the effective shifts at finite $t$ need not match that model exactly.
+
+For the neutron, then, a careful single-field analysis at the weakest field would have given the same central value. What the stencils add is diagnostic: they combine several fields without bias at almost no cost in precision; their null tests detect structure that a single field cannot, as Sec.~\ref{sec:spinart} shows; and their truncation error can be bounded within a model of the response (Sec.~\ref{sec:trunc}).
+
+\subsection{Time dependence of the field-even shift}
+\label{sec:time}
+
+With the field artifacts removed, one feature remains that the field-space diagnostics do not flag. The effective polarizability $\beta_{\rm eff}(t)$, O6 applied to the effective energy shift of the ratio $C^{a,b}_f(t)/C_0(t)$, keeps rising with Euclidean time long after the nucleon mass has reached its plateau (by $t\approx11$). On the 864 configurations common with the $\Dl^0$ data (Fig.~\ref{fig:betat}), it goes from 1.42(5) at $t=8$ through 2.38(18) at $t=14$ to 3.06(67) at $t=20$ at 338~MeV, and from 1.23(2) through 2.05(6) to 2.71(19) at 693~MeV. The rise is about 0.13 per time slice over $t=10$--20 at every mass. At 693~MeV, where the errors are smallest, a constant is rejected from $t=14$ on, with slope 0.119(23) per slice there. The production window 14:20 therefore does not measure an asymptotic value.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig6_beta_t.pdf}
+\caption{Time dependence at 338 and 693~MeV. Effective polarizability $\beta_{\rm eff}(t)$ from O6 (open grey circles) and the two-level corrected $\beta_\infty(t)$ of Sec.~\ref{sec:ndelta} (filled blue circles; coupling from $f=1,2,4$, $\Dl$ mass window 14:20, with the windows 10:16--14:20 as a band). The production window 14:20 is shaded. The green band is the bias-corrected value with its statistical error (Table~\ref{tab:results}); the bar at $t=14$ is the conditional bracket of Sec.~\ref{sec:tbracket}.}
+\label{fig:betat}
+\end{figure*}
+
+A conventional excited-state analysis does not capture this. Two-state fits of the ratio $C_f/C_0$ with the excited state taken from the zero-field correlator (gap $\approx0.7$ in lattice units, covariance re-estimated per replica) move the value down, not up: 1.7--1.9 for $t_{\min}=8$--10, where their $\chi^2$ is poor, returning to the production values by $t_{\min}=12$ [2.49(21) at 338~MeV and 2.19(7) at 693~MeV, window to $t=20$]. The slow component is invisible in $C_0$.
+
+Three properties point to its origin.
+\begin{enumerate}
+\item \emph{It is consistent with a quadratic field dependence.} The O6 null contrast of the effective shift is consistent with zero at every $t\ge11$: within the sensitivity of that test, the rising term is compatible with an energy response through $\mathcal{O}(B^6)$. The test does not exclude every non-analytic alternative.
+\item \emph{It appears only through the field.} The zero-field mass analysis does not resolve it: any state responsible has a zero-field overlap too small to be seen in $C_0$, and becomes visible through the field. A state with these properties and a small gap is the $\Dl^0$: at zero field the neutron interpolator cannot create it because of isospin ($I=\tfrac32$ against $\tfrac12$, with degenerate valence quarks), the field mixes it in through the M1 transition $n\to\Dl^0$, and the $\Dl$--$N$ gap on this ensemble is only 149--238~MeV (Table~\ref{tab:ensemble}). Mixing with a higher level pushes the neutron down, a paramagnetic shift, so $\beta_{\rm eff}(t)$ approaches its asymptote from below.
+\item \emph{The $\Dl$ states with a nucleon partner respond.} Table~\ref{tab:partners} shows the field-even response of the four $\Dl$ charge states. We use the geometric mean of the two spin-aligned ratios, $P_f(t)=[R^X_f(t)R^Y_f(t)]^{1/2}$ with $R^{X,Y}_f=C^{X,Y}_\Dl(f,t)/C_\Dl(0,t)$, which removes the Zeeman energy exactly for a single state, and for a tower of states to the extent that they share a common Zeeman factor; an arithmetic spin average would carry the $\cosh(\mu Bt)$ artifact of Sec.~\ref{sec:spin}. In the isospin limit $\langle\Dl^+|\mu_z|p\rangle=\langle\Dl^0|\mu_z|n\rangle$, while the $\Dl^{++}$ and $\Dl^-$ have no nucleon of the same charge to mix with. The clean signature is the change of the field-even effective energy with time. It is positive for the $\Dl^0$ and $\Dl^+$, and equal for the two within errors at 693~MeV, while for the $\Dl^{++}$ and $\Dl^-$ it is consistent with zero. The charged states also show a time-independent field-even shift of their own (their ratios fall below 1), so the $\Dl^0$, with neither charge nor first-order moment, is the cleanest case.
+\end{enumerate}
+These properties do not by themselves exclude a slowly varying boundary effect, which would also be analytic in $B^2$; the field response of the $\Dl^0$ correlators (Sec.~\ref{sec:ndelta}) is what supports attributing the rise to the $\Dl$.
+
+\begin{table}[t]
+\centering
+\caption{Field-even response of the four $\Dl$ charge states: $P_f(t)$, the geometric mean of the two spin-aligned field-to-zero-field ratios, at $t=20$ for $f=4$ and 8, and the change of its effective energy, $E^{\rm eff}_P(12)-E^{\rm eff}_P(20)$ at $f=8$, in lattice units. A positive change means a field-induced component that decays more slowly than the $\Dl$. Each $\Dl$ uses the configurations it shares with the nucleon data; bins of 8.}
+\label{tab:partners}
+\small
+\begin{tabular}{rlcccc}
+\toprule
+$m_\pi$ & state & nucleon partner & $P_4(20)$ & $P_8(20)$ & $\delta E^{\rm eff}$, $f=8$\\
+\midrule
+338 & $\Dl^0$ & $n$ & 1.504(37) & 3.08(15) & 0.035(15)\\
+    & $\Dl^+$ & $p$ & 1.452(33) & 2.69(12) & 0.052(15)\\
+    & $\Dl^{++}$ & none & 0.861(16) & 0.600(50) & 0.013(37)\\
+    & $\Dl^-$ & none & 0.963(4) & 0.865(16) & 0.005(7)\\
+693 & $\Dl^0$ & $n$ & 1.213(4) & 1.869(17) & 0.0260(25)\\
+    & $\Dl^+$ & $p$ & 1.174(4) & 1.655(14) & 0.0272(24)\\
+    & $\Dl^{++}$ & none & 0.880(3) & 0.642(8) & 0.0028(43)\\
+    & $\Dl^-$ & none & 0.967(1) & 0.880(3) & 0.0007(10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The production values therefore underestimate the asymptotic $\beta_M$, and the remaining correction we can identify is in Euclidean time; the field-space diagnostics show none in the field. Section~\ref{sec:ndelta} measures an effective $N\Dl$ coupling from the $\Dl^0$ correlators and corrects for it.
+
+\subsection{The \texorpdfstring{$N\Dl$}{N-Delta} transition and the corrected polarizability}
+\label{sec:ndelta}
+
+\paragraph{Measuring the transition without off-diagonal correlators.} The standard way to resolve two nearly degenerate states coupled by a perturbation is a generalized eigenvalue problem on the $2\times2$ matrix of correlators between the two interpolators, as in the Feynman--Hellmann treatment of transition matrix elements in Ref.~\cite{Batelaan2023}. The archive does not contain the off-diagonal $N$--$\Dl$ correlators in the field, so that route is closed here. We use the diagonal $\Dl^0$ correlators instead. At zero field the $\Dl^0$ interpolator, with spin projection $\pm\frac12$, does not create the neutron, by isospin. (It is not projected onto spin $\frac32$, so it also couples to $I=\frac32$, $J=\frac12$ states; these are part of the excited-$\Dl$ contamination treated below.) In the field it does, through the admixture that the M1 transition induces, so the $\Dl^0$ correlator acquires a component that decays with the neutron's energy and grows relative to the zero-field correlator at a rate set by the gap (Table~\ref{tab:partners}). Fitting that growth with the two-level Hamiltonian gives the effective coupling $g$ (App.~\ref{app:correction}). The neutron's own field dependence enters the fit only through its measured energy shift, which fixes the diagonal entry; the coupling is determined by the $\Dl^0$ channel.
+
+\paragraph{Spin components.} The decuplet correlators were computed with the contraction routine described in App.~B of Ref.~\cite{Moerschbacher2026FieldSpace}. Its interpolator has the diquark $q^{\mathsf T}C\gamma_3q$, and it stores the two Dirac components that carry $J_z=\pm\frac12$; these are the components we use. The data confirm the assignment in three ways: these components mix with the neutron, which a field along $\hat z$ can do only for $|J_z|=\frac12$; they pair with the neutron spin sets of equal $J_z$, as the M1 operator requires, and the opposite pairing fits far worse (App.~\ref{app:correction}); and the four charge states obey the exact first-order relations $\mu_{\Dl^{++}}:\mu_{\Dl^+}:\mu_{\Dl^0}:\mu_{\Dl^-}=2:1:0:-1$ of Ref.~\cite{Moerschbacher2026FieldSpace}.
+
+\paragraph{Results.} Table~\ref{tab:transition} gives the fitted coupling for the central $\Dl$ mass window 14:20 and transition window 12:24. The central fit uses the fields $f=1,2,4$, the production fields of the neutron estimator; the fit to all four fields is a variation. The $\chi^2$ of these fits is block-diagonal between series (App.~\ref{app:correction}) and so is not a goodness-of-fit statistic; we use it only to compare fits on the same data. On that relative scale the three-field fits have $\chi^2/{\rm dof}=0.89$--1.03 at every mass, while adding $f=8$ raises it to 1.47 at 693~MeV and changes it little elsewhere. This coupling is an effective one: it is the ground-state coupling multiplied by the factor (for identical source and sink, $1+\kappa_\Dl$) that the $\Dl$ interpolator's excited states contribute to its field-induced overlap (App.~\ref{app:correction}). The correction needs only its transfer to the neutron, which Sec.~\ref{sec:tbracket} tests; its identification with the Hamiltonian coupling is a further assumption, which neither test checks. Interpreted as the ground-state matrix element, $g$ corresponds to an effective transition moment $\mu^{\rm eff}_{N\Dl}=1.62(5)\,\mu_N$ at 338~MeV and $1.41(3)\,\mu_N$ at 693~MeV, about 90\% of the SU(6) relation $\frac{2\sqrt2}{3}\mu_p$ evaluated with the proton moment on this ensemble, and to a model paramagnetic term $\beta^{\rm eff}_{\rm para}=|K|g^2/\Dl=3.5$--4.2. Both are model quantities: the stress scenarios M7 and M8 show that both overlaps can change together by tens of percent, leaving the correction intact while $g$ departs from the Hamiltonian coupling.
+
+\begin{table}[t]
+\centering
+\caption{$N\Dl$ transition from the $\Dl^0$ correlators ($\Dl$ mass window 14:20; transition window 12:24 on the fields $f=1,2,4$; 864 common configurations, joint jackknife). $m_\pi$ and $\Dl$ in MeV; $g$ is the fitted (effective) coupling in $w=g\eta f$, $\mu^{\rm eff}_{N\Dl}$ the corresponding effective transition moment in $\mu_N$, and $\beta^{\rm eff}_{\rm para}=|K|g^2/\Dl$ the model paramagnetic term in $10^{-4}$~fm$^3$; see App.~\ref{app:correction} for the relation to the Hamiltonian coupling. The last column is the change in $g$ when $f=8$ is added to the fit.}
+\label{tab:transition}
+\begin{tabular}{rccccc}
+\toprule
+$m_\pi$ & $\Dl$ & $g$ & $\mu^{\rm eff}_{N\Dl}$ & $\beta^{\rm eff}_{\rm para}$ & $g_{\rm all}-g$\\
+\midrule
+338 & 238(14) & 5.47(18) & 1.62(5) & 3.50(33) & $-0.06(10)$\\
+362 & 231(13) & 5.45(17) & 1.61(5) & 3.57(31) & $-0.06(9)$\\
+384 & 225(12) & 5.42(16) & 1.60(5) & 3.63(30) & $-0.07(8)$\\
+405 & 219(11) & 5.39(15) & 1.60(4) & 3.69(30) & $-0.08(8)$\\
+444 & 209(10) & 5.33(14) & 1.58(4) & 3.78(28) & $-0.09(7)$\\
+693 & 149(7) & 4.76(9) & 1.41(3) & 4.23(26) & $-0.15(4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coupling fitted to $f=8$ alone lies below that from $f=4$ alone, by 1--2$\sigma$ at the five lighter masses and by 6\% ($5\sigma$) at 693~MeV. At $f=8$ the magnetic length, $5.5\,a$, is half the distance from the source to the walls, so a boundary effect is plausible there, although we cannot distinguish it from a deficiency of the two-level model at the strongest field. The neutron estimator does not use $f=8$, and we take the coupling from the same fields; adding $f=8$ lowers $g$ by 1--3\%, which we carry as a systematic.
+
+\paragraph{Corrected polarizability.} With $g$ and $\Dl$ fixed, the two-level model gives the excess of the neutron's effective shift over its asymptotic value at every $t$ and field, and we subtract it before applying O6 (App.~\ref{app:correction}). The correction has no further free parameter. Figure~\ref{fig:betat} shows the result, $\beta_\infty(t)$. At 338~MeV it is 2.76(19) at $t=10$, 3.06(26) at $t=14$ and 3.41(68) at $t=20$; at 693~MeV it is 3.51(19), 3.58(20) and 3.71(27). Over the production window the corrected values are consistent with a constant at every mass ($\chi^2/{\rm dof}=0.29$--0.44), and the slope at 693~MeV falls from 0.119(23) per slice before the correction to 0.024(22) after; at the lighter masses the slopes are not resolved. We call the constant fit over $t=14$--20 the two-level value. The mock ensembles (Sec.~\ref{sec:mocks}) show that it is biased low, by 0.11--0.15, mainly because excited $\Dl$ states pull the fitted coupling down (by 4--6\% in the mocks). We correct for this bias and include its uncertainty in the budget (Sec.~\ref{sec:syst}).
+
+\paragraph{What off-diagonal correlators would add.} The diagonal method leaves two effects that a GEVP with $N$ and $\Dl$ interpolators in the field~\cite{Batelaan2023} would control directly: excited-$\Dl$ contamination of the single-exponential $\Dl$ mass and the transition fit, which we correct with the mocks, and the choice of the $\Dl$ mass window, which we carry as a systematic. A GEVP would also test the two-level description independently of the mocks, which probe only the departures we chose to build in.
+
+%--------------------------------------------------------------------------
+\subsection{Field truncation}
+\label{sec:trunc}
+
+O4, O6 and O8 agree to $10^{-4}$ (Sec.~\ref{sec:single}). This is agreement at the measured fields, not a bound on the extrapolation: as noted in Sec.~\ref{sec:injection}, a response vanishing at all four fields is invisible to every stencil. A bound needs a model of the response. For the paramagnetic $N\Dl$ part, its analytic structure supplies one. In the two-level model, $N\Dl$ mixing gives the energy square-root branch points at imaginary field, $\mu_{N\Dl}B=\pm i\Dl/2$, and so a radius of convergence $\fc=\Dl/(2g\eta)$ in the field index (App.~\ref{app:stieltjes}). With the parameters of Table~\ref{tab:transition}, $\fc=7.5(5)$ at 338~MeV and $5.4(3)$ at 693~MeV in the pure two-level model. Including the neutron's spin splitting and the diagonal shift of the $\Dl$ in the two-level Hamiltonian, the nearest exceptional point moves inward slightly, to $7.4(5)$ and $5.3(3)$. The $\Dl$ window 12:18 gives radii about 10\% larger. These radii use the effective coupling of Sec.~\ref{sec:ndelta} and are model quantities; if the Hamiltonian coupling were 20\% larger, the radii would be smaller by the same factor of 1.2, and the bound below would rise to 0.007 at 338~MeV and 0.035 at 693~MeV, still small compared with the other uncertainties. Our production fields $f=1,2,4$ lie well inside.
+
+In the pure two-level model the reduced paramagnetic shift is a Stieltjes function of $x=B^2$, and the error of any exact stencil is an integral over the branch cut with a non-negative weight (App.~\ref{app:error}; the interpolation error of Stieltjes functions is classical~\cite{BakerGM}). This gives a fixed sign ($\beta$ slightly low) and the bound
+\begin{equation}
+  |\delta\beta_{\rm trunc}| \le \beta_{\rm para}\prod_i\frac{u_i}{1+u_i},\qquad u_i=(f_i/\fc)^2 .
+  \label{eq:truncbound}
+\end{equation}
+The bound is proved only for this part of the response. Spin splitting breaks the Stieltjes form, and the diamagnetic part is not covered; the magnitude bound nevertheless held in all of 3300 node sets drawn from eleven multi-level and spin-split models, applied to the field-even energy, in 50-digit arithmetic (App.~\ref{app:numerics}). The bound concerns the asymptotic eigenvalue response. Within the two-level model it also applies to the corrected estimator, whose $z_f$ are the model's asymptotic shifts; it does not bound the finite-time production estimator, whose field dependence also involves the overlaps and $t$. Any finite-time truncation effect of the corrected estimator under the mock Hamiltonians is contained in the mock bias, which we correct and carry as a systematic (Sec.~\ref{sec:syst}). Evaluated with the spin-split radius lowered by $2\sigma$, it gives 0.002 at 338~MeV rising to 0.010 at 693~MeV, against statistical errors of 0.21--0.26 (Table~\ref{tab:budget}); in the pure model the exact O6 error is 20--30 times smaller still. The sign of the error is fixed only for this pure paramagnetic term, so we include the bound as a symmetric systematic. A discretized Stieltjes-constrained sensitivity interval, the range of $z(0)$ over responses of that form consistent with the four corrected $z_f$ of the production analysis, assuming that $-z$ is Stieltjes up to a constant with no singularity inside each mass's spin-split radius lowered by $2\sigma$, is only 0.003--0.011 wide in $\beta$, with O6 inside it (App.~\ref{app:numerics}). It measures extrapolation sensitivity under these shape and tolerance assumptions; it is not a confidence interval for $\beta_M$. Within the tested models, truncation is negligible.
+
+The same structure explains why covariance-optimized field weights are unsafe here. With field-to-field correlations $\rho\to1$, BLUE-O6 with the production covariance loads onto the nearly noiseless null direction ($\sum|w|\approx450$ at 338~MeV). That direction carries none of the small-field suppression of Eq.~(\ref{eq:truncbound}); on the asymptotic two-level response the resulting bias is about 8\% at our fields, for a 3--5\% gain in statistical precision. On the data, BLUE-O4 (whose weights reach about 650) differs from O6 by $-0.35(11)$ at 338~MeV, 3.3 paired standard errors, through its leverage on the higher-order terms: $B^6$ in the energy, which O6 cancels, and $B^8$, which O6 does not cancel but for which it retains the small-field suppression of Eq.~(\ref{eq:truncbound}).
+
+%--------------------------------------------------------------------------
+\subsection{The finite-\texorpdfstring{$t$}{t} correction: a conditional spectral bracket}
+\label{sec:tbracket}
+
+The corrected value of Sec.~\ref{sec:ndelta} rests on the two-level model. A weaker statement, with fewer assumptions, follows from positivity. At zero field the neutron interpolator does not create the $\Dl^0$, by isospin. At $\mathcal{O}(B^2)$, therefore, the $\Dl^0$, and any other state with zero overlap at $B=0$, enters the correlator with a spectral weight that is the product of the source and sink field-induced overlaps (App.~\ref{app:correction}); for identical source and sink operators this is the square of an admixture and hence non-negative; for the archived operators, which differ, non-negativity is condition (i) below. This assumes, in addition, that ground-state dominance of $C_0$ makes the ratio $C_f/C_0$ a positive spectral sum at the times used. In the quenched theory that is not guaranteed: negative-norm (hairpin) contributions exist, growing toward light quark masses. We take them to be negligible at these masses, and note that $I=\frac12$ states with $J=\frac32$, which the walls allow to overlap the neutron interpolator at $B=0$, are not covered by the sign condition. Expanding the ratio of correlators gives
+\begin{equation}
+\begin{split}
+  \beta_{\rm eff}(t)&=\beta_\infty-\sum_k b_k\,h(D_k,t),\qquad b_k\ge0,\\
+  h(D,t)&=\frac{(1-e^{-D})\,e^{-Dt}}{D},
+\end{split}
+\end{equation}
+where $D_k$ are the gaps and $b_k$ the spectral contamination coefficients of the field-induced states, in units of $\beta$. The lower bound below needs the neutron-side coefficient $b_\Dl$, the induced spectral weight of the $\Dl$ term in the neutron correlator. We infer it from the $\Dl^0$ channel as $b_\Dl=\beta^{\rm eff}_{\rm para}$, which assumes the transfer of overlap products tested later in this section (App.~\ref{app:correction}); ideal basis-state interpolators in the isolated two-level model are one case in which it holds. Identical source and sink operators alone make each weight a squared modulus but do not by themselves make the neutron and $\Dl$ excited-state contributions equal. Every term in the sum is non-negative, so the following hold for any number of such states:
+\begin{align}
+  \beta_\infty &\ge \beta_{\rm eff}(t)+b_\Dl\,h(\Dl,t), \label{eq:tlower}\\
+  \beta_\infty &\le \beta_{\rm eff}(t)+\frac{\beta_{\rm eff}(t+\tau)-\beta_{\rm eff}(t)}{1-e^{-\Dl \tau}} . \label{eq:tupper}
+\end{align}
+The lower bound uses only the $\Dl$ term, with $g$ and $\Dl$ from Table~\ref{tab:transition}. It coincides, to $2\times10^{-4}$, with the exact two-level correction of Sec.~\ref{sec:ndelta}, before the bias correction of Sec.~\ref{sec:syst}. Given positivity, the uncorrected two-level value is therefore a lower bound in expectation, as long as the effective coupling transfers to the neutron (equal source--sink overlap products, App.~\ref{app:correction}), $g$ is not biased high and $\Dl$ not biased low. In the mocks that keep the overlap structure, the biases of $g$ and $\Dl$ are both in the conservative direction; when the overlaps differ (M5, M9) the two-level value can be biased high. This also explains why the mocks find the corrected value biased low. Because the lower bound takes $g$ and $\Dl$ from the same transition analysis, its agreement with the correction is a consistency check, not independent support. The upper bound assumes that the $\Dl$ is the lowest field-coupled level.
+
+We fixed $t=14$ and the separation $\tau=6$ in advance, which spans the production window. Under these assumptions the bracket is usable from $t\approx10$ on; this is an assessment within the model, not an independent spectral result. At $t=8$ the measured slope falls below the $\Dl$-only prediction, a sign of zero-field excited states (gap $\approx0.7$), which the interpolator does reach and which can enter with either sign. Table~\ref{tab:results} lists the bracket at every mass.
+
+The lower bound exceeds the uncorrected value by 0.7--1.5 at every mass. Its main uncertainty is the $\Dl$ mass window, which enters through $g$ and $\Dl$: the earlier windows lower it by 0.15--0.31 (12:18) and 0.29--0.69 (10:16). The upper bound is informative only at 693~MeV, where $\beta_\infty\in[3.58(20),\,3.95(57)]$. At the light masses the windowed slope is too noisy for an upper bound to constrain anything. At 693~MeV the measured slope exceeds the $\Dl$-only prediction by about 20\% on average over $t=9$--20, with large point-to-point scatter, which may point to a further field-induced contribution beyond the $\Dl$. The bracket is conditional. It requires (i) non-negative spectral weights for the field-induced terms, which neither the quenched theory nor the distinct point source and summed sink of the archived correlators (App.~\ref{app:correction}) guarantees; (ii) ground-state dominance of $C_0$ in the denominator, so that zero-field excited states do not enter the ratio at the times used; (iii) no field-coupled level below the $\Dl$; (iv) for the lower bound, the neutron-side coefficient inferred from the $\Dl^0$ channel, $b_\Dl=\beta^{\rm eff}_{\rm para}$ with $g$ and $\Dl$ from the transition fit, which assumes the transfer of overlap products; and (v) the leading order in $B^2$, which is adequate for O6. It also inherits the $\Dl$-window systematic of $g$ and $\Dl$. As a heuristic only: a positive-parity $N\pi$ state needs a unit of relative momentum, and treating the removed-link walls as hard walls for free hadrons, the smallest transverse momentum would be about $\pi/L\approx0.28$~GeV, which would put the lowest such state roughly 0.5~GeV above the nucleon at 338~MeV, twice the $\Dl$ gap. We have not computed the two-hadron spectrum in this geometry, and condition (iii) remains an assumption. In the quenched theory these states also enter through hairpin diagrams, whose contributions need not be positive.
+
+\paragraph{Test of the overlap transfer: neutron-only fits.} The correction of Sec.~\ref{sec:ndelta} takes the size of the $\Dl$ admixture in the neutron correlator from the $\Dl^0$ channel. That transfer is exact only if the two interpolators' field-induced overlaps are related as in the two-level model, equal products of source and sink factors in the notation of App.~\ref{app:correction} ($\kappa_N=\kappa_\Dl$ for identical operators). The neutron data can measure their own admixture if the gap is given, and so test the transfer. Because the $\Dl$ level carries no first-order Zeeman shift while the neutron's spin sets do, we fit the spin-averaged ratio $\bar R_f=(R^a_fR^b_f)^{1/2}$, $R^{a,b}_f=C^{a,b}_f/C_0$, whose leading time dependence is the field-even shift, with
+\begin{equation}
+\begin{split}
+\bar R_f(t)&=A\,e^{-\dm\,t}\big[1+b\,e^{-\delta_0t}\big]+c\,e^{-D_f t},\\
+D_f&=\tfrac{\Dl}{2}+\sqrt{\tfrac{\Dl^2}{4}+(g\eta f)^2}.
+\end{split}
+\label{eq:twostate}
+\end{equation}
+$D_f$ is the energy of the upper level relative to the zero-field neutron, with $\Dl$ and $g$ taken replica by replica from the transition analysis, so that the gap is the only input from the $\Dl$ channel; $c$ is free, and the optional fast term has the gap $\delta_0=0.69$--0.77 of a two-exponential fit to $C_0$. The fits use the 864 common configurations, with the temporal covariance re-estimated in every replica, so that they are paired with the two-level value. They have $\chi^2/{\rm dof}=0.8$--1.7 for start times 6--10, and positive amplitudes $c$ that grow approximately as $f^2$ at weak field, as a field-induced admixture should. Fitting each spin set separately, as in an earlier version of this analysis, gives amplitudes of opposite sign in the two sets and $\chi^2/{\rm dof}$ up to 3.3; the slow term then absorbs a field-odd structure, and the resulting values, 0.5--0.9 above the two-level value, are not meaningful.
+
+\begin{table*}[t]
+\centering
+\caption{Neutron-only fits of the spin-averaged ratio, Eq.~(\ref{eq:twostate}), on the 864 common configurations: $\beta_M$ ($10^{-4}$~fm$^3$) in four windows (``+fast'' includes the zero-field excited-state term), the measured admixture at $f=1$ relative to the two-level prediction from the $\Dl^0$ channel, $\rho_N/\theta^2$ in the window 8:20, and the two-level value before the bias correction. Lower block: paired differences from the two-level value, with jackknife errors over the same replicas.}
+\label{tab:twostate}
+\begin{tabular}{rcccccc}
+\toprule
+$m_\pi$ (MeV) & +fast, 6:20 & 8:20 & 10:20 & 12:20 & $\rho_N/\theta^2$ & two-level\\
+\midrule
+338 & 2.98(30) & 2.94(30) & 3.19(45) & 4.17(67) & 1.09(20) & 3.12(26)\\
+362 & 3.04(28) & 2.99(28) & 3.26(41) & 4.19(62) & 1.08(18) & 3.16(24)\\
+384 & 3.09(27) & 3.04(26) & 3.33(39) & 4.20(58) & 1.08(16) & 3.19(23)\\
+405 & 3.14(26) & 3.09(25) & 3.39(37) & 4.20(54) & 1.07(15) & 3.23(22)\\
+444 & 3.23(24) & 3.16(23) & 3.48(34) & 4.19(50) & 1.06(13) & 3.28(21)\\
+693 & 3.61(19) & 3.50(18) & 3.81(26) & 3.96(34) & 0.98(6) & 3.58(19)\\
+\midrule
+ & \multicolumn{4}{c}{difference from the two-level value} & & \\
+338 & $-0.14(22)$ & $-0.18(21)$ & $+0.07(30)$ & $+1.06(50)$\\
+362 & $-0.12(20)$ & $-0.17(20)$ & $+0.10(28)$ & $+1.03(45)$\\
+384 & $-0.10(19)$ & $-0.15(19)$ & $+0.13(26)$ & $+1.01(42)$\\
+405 & $-0.08(18)$ & $-0.14(18)$ & $+0.16(25)$ & $+0.97(39)$\\
+444 & $-0.05(17)$ & $-0.12(16)$ & $+0.20(23)$ & $+0.91(36)$\\
+693 & $+0.03(12)$ & $-0.09(11)$ & $+0.23(15)$ & $+0.38(21)$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Accuracy of Eq.~(\ref{eq:twostate}).} A geometric mean of two spectral sums is not itself a sum of the same form, and the spin sets have different gaps to the $\Dl$. We therefore fit Eq.~(\ref{eq:twostate}) to the exact noise-free correlators of the mock models, with the real covariance as weight and the true gap and coupling in $D_f$. In the spin-split two-level model (M1) the fitted amplitude at $f=1$ is $1.002$--$1.004$ times the two-level prediction and $\beta_{\rm O6}$ is exact to $2\times10^{-4}$, in every window and at both masses: the geometric mean averages the spin-dependent admixtures of the two sets to the spin-independent one, to this accuracy. The amplitude is that of the weakest-field fit alone, and $\beta$ from $f=1$ alone differs from the truth by the stencil-truncation amount only ($-0.007$ and $-0.019$). The approximation is therefore not the limiting factor. The zero-field excited states are: in M2 the early windows are biased, with amplitude ratios of 0.57 (338~MeV) and 0.90 (693~MeV) for 8:20, and $\beta$ biased by $-0.33$ and $-0.13$, because those states do not cancel fully in the ratio; by 12:20 the bias falls to $-0.05$ and $-0.07$. The neutron-side diagnostic is therefore compared with its expectation in the mocks, not with 1, and that expectation depends on the excited-state model: for 8:20 it ranges from 0.57 (M2) to 1.00 (M1) at 338~MeV, and from 0.90 to 1.13 (M3) at 693~MeV.
+
+Table~\ref{tab:twostate} gives the results. Three quantities must be kept apart here: the physical ratio of the neutron-side to the $\Dl$-side overlap products, which is 1 if the transfer holds; the amplitude ratio $\rho_N/\theta^2$ returned by Eq.~(\ref{eq:twostate}), with $\theta$ from the $\Dl^0$ channel; and the value of that fitted ratio expected under each baseline model when the transfer holds. Table~\ref{tab:diag} compares the same diagnostic, with the same normalization and window, on the data and on the noisy baseline mocks. At 693~MeV the data, 0.98(6), lie within the M1 and M2 distributions and below every M3 mock. At 338~MeV the data, 1.09(20), are typical of M1 and M3 but lie above all but 1\% of the M2 mocks, whose excited states pull the fitted ratio down to about 0.65. The fitted ratio is therefore not a direct measurement of the transfer: its statistical precision is 6\% at 693~MeV and 12--18\% at the lighter masses, but its expectation shifts by up to 0.4 between baseline models. What it does show is that the data contain none of the large shifts, to 0.4 or 1.8, that the transfer violations M9 and M10 produce at 693~MeV (Sec.~\ref{sec:mocks}); and, at 338~MeV, that the data are not typical of M2, consistent with the window test below.
+
+\begin{table}[t]
+\centering
+\caption{The neutron-side diagnostic $\rho_N/\theta^2$ (fit window 8:20, $f=1$) on the data (jackknife error) and on 100 noisy mocks of each baseline model (mean and standard deviation), with the fraction of mocks at or above the data value. The noise-free expectation is given in parentheses.}
+\label{tab:diag}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{338 MeV} & \multicolumn{2}{c}{693 MeV}\\
+ & value & $\ge$ data & value & $\ge$ data\\
+\midrule
+data & 1.09(20) & & 0.98(6) & \\
+M1 & $1.08\pm0.25$ (1.00) & 0.44 & $1.03\pm0.06$ (1.00) & 0.73\\
+M2 & $0.64\pm0.20$ (0.57) & 0.01 & $0.99\pm0.06$ (0.90) & 0.63\\
+M3 & $0.93\pm0.24$ (0.82) & 0.20 & $1.24\pm0.06$ (1.13) & 1.00\\
+\bottomrule
+\end{tabular}
+\end{table} The neutron-only values agree with the two-level value for start times 6--10, with paired differences between $-0.18$ and $+0.23$, each within $1.6\sigma$. From $t=12$ they lie higher, by 0.9--1.1 ($2.1$--$2.5\sigma$ in paired errors) at the five lighter masses and by 0.38(21) at 693~MeV.
+
+\paragraph{Window dependence.} The paired differences rise with the start time: from 8:20 to 12:20 by $1.24(56)$ at 338~MeV and $0.47(26)$ at 693~MeV. To judge whether this progression is unusual we compare it with its distribution in the mocks, where each mock supplies all four windows on the same configurations, so that the correlations between windows are preserved. In M2 the expected rise is 0.26 at 338~MeV and 0.08 at 693~MeV, with scatter 0.56 and 0.25: the data lie $1.7\sigma$ and $1.6\sigma$ above, and 7\% and 6\% of the M2 mocks show a rise at least as large. In M1 and M3 the data's rise is rarer (0--2\%). For the joint pattern we use the statistic $Q=(\bm d-\bar{\bm d})^T\Sigma^{-1}(\bm d-\bar{\bm d})$ of the four paired differences $\bm d$ (windows 6:20 with the fast term, 8:20, 10:20, 12:20), with mean $\bar{\bm d}$ and covariance $\Sigma$ estimated from the 100 mocks of each baseline model. The reference distribution is empirical, not an assumed $\chi^2$, and predictive: each mock's own $Q$ is computed with the mean and covariance of the other 99 (leave-one-out), so that, like the data, no mock is part of its own reference. $p$ is the fraction of these with $Q$ at least as large as the data's. When no mock exceeds the data we report the count, 0/100. The leave-one-out distances share training samples and are not independent trials, so we do not attach a binomial limit to them; for the independent M2 reference set, conditional on its fixed training reference, 0/100 corresponds to $p<0.03$ at 95\%. The data give $Q=5.9$, 9.2 and 10.1 against M1, M2 and M3 at 338~MeV ($p=0.24$, 0.06, 0.05), and $Q=6.5$, 39.8 and 49.4 at 693~MeV ($p=0.15$, and 0/100 exceedances for M2 and M3). Using instead an independent set of 100 fresh M2 mocks for the reference distances gives $p=0.04$ at 338~MeV and 0/100 ($p<0.03$) at 693~MeV. The joint pattern at 693~MeV is therefore not reproduced by M2 or M3, and is not rejected by M1: the data lack the downward pull of zero-field excited states that M2 shows in the earliest window (difference $+0.03$ against an expected $-0.19$), and rise in the latest. We therefore do not regard the late-window rise as a resolved statistical fluctuation. Two readings remain open. Either the neutron-only fit absorbs a slowly decaying contribution at late times that the two-level correction does not contain, such as a further field-induced level, which would also explain the excess slope at 693~MeV noted above; or the excited-state structure of the data differs from that of the mocks in a way that affects the windows differently. In the first reading the asymptotic value would be higher, toward the late-window neutron-only values, 4.2(7) at 338~MeV and 4.0(3) at 693~MeV. We do not include this displacement in the analysis systematic, because the neutron-only late-window fits are themselves model-dependent and noisy, but we report it as an unresolved tension of 1.6--1.7$\sigma$ in the progression and list it among the limitations of the result.
+
+The mocks calibrate the test (Sec.~\ref{sec:mocks}). When the two interpolators' induced overlaps differ (M5, M6, M9, M10), the two-level value is biased by up to $\pm1$, and the paired difference moves by about 1.7 times that bias, with the opposite sign; the measured admixture ratio moves to 0.4 or 1.8 already for the milder violations M9 and M10 at 693~MeV, and to 1.36 for the extra low-gap level of M4. The data show none of these.
+
+\paragraph{Overlap-transfer uncertainty.} We turn the test into a model-calibrated uncertainty estimate, not a bound. With $d$ the paired difference of the 8:20 neutron-only fit from the two-level value, $\sigma_d$ its jackknife error, $\bar d_{\rm M2}$ its mean in the M2 mocks (with standard error $s_{\rm M2}$) and $\lambda$ the change of the two-level bias per unit change of $d$, we assign
+\begin{equation}
+\sigma_{\rm ov}=|\lambda|\,\bigl[(d-\bar d_{\rm M2})^2+\sigma_d^2+s_{\rm M2}^2\bigr]^{1/2}.
+\label{eq:sigov}
+\end{equation}
+$\lambda$ is measured in the scenarios whose overlaps change in opposite directions: $-0.60$ and $-0.59$ from M9/M10 at 338 and 693~MeV, $-0.54$ and $-0.50$ from M5, $-0.70$ and $-0.67$ from M6. We use $|\lambda|=0.70$, the largest. For violations that change both overlaps alike (M7, M8) the two-level value is unbiased and $|\lambda|\le0.4$ ($\approx0$ except for M7 at 338~MeV), so Eq.~(\ref{eq:sigov}) is conservative there. $\bar d_{\rm M2}$ and $s_{\rm M2}$ are interpolated linearly in $m_\pi$ between 338 and 693~MeV; $|\lambda|$ is held at 0.70. For the data this gives $\sigma_{\rm ov}=0.15$ at 338~MeV, falling to 0.10 at 693~MeV. The interpretation is that of a one-standard-deviation error within the family of overlap violations we have built, not a probability statement about violations outside it. To test the complete procedure we apply it mock by mock to fresh realizations of M2, M4 and M5--M10, with seeds disjoint from those used for $\lambda$ and $\bar d_{\rm M2}$. What varies from mock to mock is the two-level value and its own jackknife error (scaled as for the data), and the mock's own paired difference $d$, which enters Eq.~(\ref{eq:sigov}). What is held fixed at the data's values is $\sigma_d$, $|\lambda|$, $\bar d_{\rm M2}$, the bias correction and its uncertainty, and the other systematic entries of the budget. The test therefore checks the coverage of the combined assigned interval within these scenarios, at the observed uncertainty scale; it is not a repeated-sampling validation of a procedure in which each mock estimates every uncertainty itself, and it does not by itself establish the statistical meaning of $\sigma_{\rm ov}$. Table~\ref{tab:ovcov} gives the results by scenario. The coverage is 0.70--1.00 at $1\sigma$ and 0.98--1.00 at $1.96\sigma$ in every scenario, including those in which the two-level value is off by up to $\pm0.95$; with the data's fixed $\sigma_{\rm ov}$ instead, the coverage at $1.96\sigma$ falls to 0.00--0.86 in M5, M6, M9 and M10. The procedure is conservative where no opposite-direction violation is present. This exercise concerns overlap violations only; it does not address the baseline-model discrepancy of the window test above.
+
+\begin{table}[t]
+\centering
+\caption{Coverage of the combined assigned interval, including $\sigma_{\rm ov}$ of Eq.~(\ref{eq:sigov}) computed mock by mock, on fresh realizations: number of mocks, mean bias of the bias-corrected two-level value ($10^{-4}$~fm$^3$), coverage at $1\sigma/1.96\sigma$, and coverage at $1.96\sigma$ with the data's fixed $\sigma_{\rm ov}$ (``fixed''), at 338 and 693~MeV.}
+\label{tab:ovcov}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & & \multicolumn{3}{c}{338 MeV} & \multicolumn{3}{c}{693 MeV}\\
+ & $n$ & bias & cov. & fixed & bias & cov. & fixed\\
+\midrule
+M2 (new) & 100 & $+0.01$ & 0.81/1.00 & 0.99 & $+0.04$ & 0.95/1.00 & 0.99\\
+M4 & 50 & $-0.02$ & 0.86/1.00 & 1.00 & $-0.07$ & 1.00/1.00 & 1.00\\
+M7 & 50 & $0.00$ & 0.86/1.00 & 0.98 & $-0.01$ & 0.96/1.00 & 1.00\\
+M8 & 50 & $0.00$ & 0.98/1.00 & 0.96 & $+0.02$ & 1.00/1.00 & 1.00\\
+M9 & 50 & $+0.46$ & 0.76/1.00 & 0.86 & $+0.47$ & 0.92/1.00 & 0.74\\
+M10 & 50 & $-0.38$ & 0.70/0.98 & 0.80 & $-0.49$ & 0.78/1.00 & 0.62\\
+M5 & 50 & $+0.76$ & 0.98/1.00 & 0.50 & $+0.95$ & 0.98/1.00 & 0.14\\
+M6 & 50 & $-0.74$ & 0.74/1.00 & 0.20 & $-0.94$ & 0.86/1.00 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------------
+\subsection{Error budget and results}
+\label{sec:syst}\label{sec:results}
+
+The two-level value of Sec.~\ref{sec:ndelta} is biased low in the mocks. We correct it by the mean of the M2 and M3 biases at each mass, measured at 338, 444 and 693~MeV and interpolated linearly in $m_\pi$ between. The uncertainty of the correction adds in quadrature half the difference between M2 and M3, half the correction itself, and the statistical error of the mock means. Table~\ref{tab:budget} then lists the systematic shifts of the bias-corrected value, with the sign kept.
+\begin{itemize}
+\item \emph{Fit range:} the largest shifts over the windows 16:20, 14:18, 14:22 and 16:22 for the constant fit to $\beta_\infty(t)$. We do not start at $t=12$, where zero-field excited states have not yet decayed (Sec.~\ref{sec:tbracket}).
+\item \emph{$\Dl$ mass window:} the shift to the window 12:18, with that window's own mock bias correction.
+\item \emph{Transition window:} the larger excursions in each direction for the windows 8:20 and 10:22 instead of 12:24.
+\item \emph{Coupling:} the shift when $f=8$ is added to the transition fit.
+\item \emph{Overlap transfer:} the model-calibrated uncertainty of Eq.~(\ref{eq:sigov}) (Sec.~\ref{sec:tbracket}), symmetric.
+\item \emph{Field truncation:} the bound of Sec.~\ref{sec:trunc}, taken as symmetric: the sign result of App.~\ref{app:stieltjes} holds for the pure paramagnetic term only. Changing O6 to O4 or O8 moves the value by at most $3\times10^{-4}$.
+\item \emph{Scale:} $\beta_M\propto a^3$. With $r_0/a=5.368$ at $\beta=6.0$~\cite{NeccoSommer2002}, $r_0=0.50(1)$~fm contributes $\pm6\%$. In the quenched theory the lattice spacing also depends on the quantity used to set it, typically by 5--10\%; we take 5\% in $a$, or 15\% in $\beta_M$, and quote the combined 16\% as a separate error. The gaps and pion masses in MeV move with the same scale.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Error budget of the neutron $\beta_M$ ($10^{-4}$~fm$^3$). ``Two-level'' is the constant fit over $t=14$--20 to the corrected $\beta_\infty(t)$ (coupling from $f=1,2,4$, transition window 12:24, $\Dl$ window 14:20); ``bias corr.'' is the mock-measured correction and its uncertainty, measured at 338, 444 and 693~MeV and interpolated between (entries marked $^*$). The statistical error includes the factor from the full-pipeline bootstrap (App.~\ref{app:errors}). Systematic entries are signed shifts of the bias-corrected value, except the bias-correction, overlap-transfer and truncation entries, which are symmetric; ``sys'' adds the positive and negative sides separately in quadrature. It is the estimated analysis systematic of this setup within the two-level time model; it excludes the unresolved temporal-model dependence of Sec.~\ref{sec:tbracket}, and the walls, quenching, the finite volume and discretization. The scale error is quoted separately.}
+\label{tab:budget}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{rccccccccccccc}
+\toprule
+$m_\pi$ & two-level & bias corr. & $\pm$ & $\beta_n$ & stat & fit range & $\Dl$ window & trans.\ win. & $g$, all fields & overlap & trunc. & sys & scale\\
+\midrule
+338 & 3.12 & $+0.13$ & 0.07 & 3.24 & 0.26 & $^{+0.04}_{-0.03}$ & $-0.10$ & $^{+0.03}_{-0.01}$ & $-0.01$ & 0.15 & 0.002 & $^{+0.17}_{-0.20}$ & 0.52\\
+362 & 3.16 & $+0.12$$^*$ & 0.06 & 3.28 & 0.24 & $^{+0.08}_{-0.03}$ & $-0.10$ & $^{+0.02}_{-0.01}$ & $-0.02$ & 0.14 & 0.002 & $^{+0.17}_{-0.19}$ & 0.53\\
+384 & 3.19 & $+0.12$$^*$ & 0.06 & 3.31 & 0.23 & $^{+0.10}_{-0.02}$ & $-0.10$ & $^{+0.01}_{-0.02}$ & $-0.02$ & 0.13 & 0.002 & $^{+0.18}_{-0.18}$ & 0.54\\
+405 & 3.23 & $+0.12$$^*$ & 0.06 & 3.34 & 0.22 & $^{+0.11}_{-0.01}$ & $-0.10$ & $^{+0.01}_{-0.02}$ & $-0.02$ & 0.13 & 0.003 & $^{+0.18}_{-0.18}$ & 0.54\\
+444 & 3.28 & $+0.11$ & 0.06 & 3.39 & 0.21 & $^{+0.14}_{-0.00}$ & $-0.09$ & $^{+0.00}_{-0.04}$ & $-0.03$ & 0.12 & 0.003 & $^{+0.19}_{-0.17}$ & 0.55\\
+693 & 3.58 & $+0.15$ & 0.08 & 3.73 & 0.21 & $^{+0.11}_{-0.01}$ & $-0.11$ & $^{+0.00}_{-0.07}$ & $-0.10$ & 0.10 & 0.010 & $^{+0.17}_{-0.20}$ & 0.60\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Not quantified.} Several systematics cannot be estimated from one ensemble, and we state them as limitations. Within the analysis, the late-window tension of Sec.~\ref{sec:tbracket} is not included in the error: if it reflects a further slowly decaying field-induced contribution, the asymptotic value is higher. The largest is probably the finite volume with walls: there is one box ($L=24a\approx2.2$~fm), with walls in $x$ and $y$ about 1~fm from the source. For the neutron electric polarizability, with Dirichlet walls whose normals lie along the electric field, the infinite-volume value, 3.67(38), was found to lie well above the value in a box of this size, 2.25(25), with corrections falling like $1/L_x$~\cite{Lujan2016FV}. Here the walls are parallel to $B$, with their normals in the plane of the orbital motion, so the geometry differs, and the effect on $\beta_M$ is not known; an effect of tens of percent cannot be excluded. It is analytic in $B^2$, so the field-space estimators cannot detect it; only a second volume or wall separation can. The difference between the $f=4$ and $f=8$ couplings is the only hint of a boundary effect in our data. The others are quenching, the valence-only coupling of the field, heavy pions ($m_\pi\ge338$~MeV), and a single lattice spacing, with no chiral or continuum extrapolation.
+
+\begin{table*}[t]
+\centering
+\caption{Conditional estimates of the neutron magnetic polarizability of this setup ($10^{-4}$~fm$^3$). Production: O6 on the effective shift in the window 14:20. Two-level: the $N\Dl$-corrected value before the bias correction. $\beta_n$: the result, with statistical, analysis-systematic and scale errors (Table~\ref{tab:budget}); the unresolved temporal-model dependence (Sec.~\ref{sec:tbracket}) and the effects of the walls, quenching, the finite volume and discretization are not included. The last column is the conditional bracket of Sec.~\ref{sec:tbracket} at $t=14$, $\tau=6$.}
+\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rcccc}
+\toprule
+$m_\pi$ (MeV) & production & two-level & $\beta_n$ & bracket\\
+\midrule
+338 & 2.47(17) & 3.12(26) & $3.24(26)^{+0.17}_{-0.20}(52)$ & [3.06(26), 3.8(1.3)]\\
+362 & 2.46(15) & 3.16(24) & $3.28(24)^{+0.17}_{-0.19}(53)$ & [3.10(25), 3.6(1.2)]\\
+384 & 2.44(14) & 3.19(23) & $3.31(23)^{+0.18}_{-0.18}(54)$ & [3.13(24), 3.5(1.2)]\\
+405 & 2.43(13) & 3.23(22) & $3.34(22)^{+0.18}_{-0.18}(54)$ & [3.16(23), 3.5(1.1)]\\
+444 & 2.39(11) & 3.28(21) & $3.39(21)^{+0.19}_{-0.17}(55)$ & [3.21(21), 3.41(96)]\\
+693 & 2.11(6) & 3.58(19) & $3.73(21)^{+0.17}_{-0.20}(60)$ & [3.58(20), 3.95(57)]\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:results} gives the conditional estimates. The bias-corrected polarizability rises gently with the quark mass, from 3.24 to 3.73, while the production values fall, from 2.47 to 2.11. The difference is the $N\Dl$ term: in the model its size, $\propto g^2/\Dl$, grows as the gap shrinks toward heavier quarks, and at fixed time a smaller fraction of it has built up. The analysis systematic error, $+0.17$ to $+0.19$ and $-0.17$ to $-0.20$, comes mainly from the overlap transfer, the $\Dl$ mass window, the bias correction and, at the heavier masses, the fit range and the coupling, and is smaller than the statistical error; the scale error, 16\%, is larger than both. These values are conditional estimates: model-corrected responses of this setup within the two-level time model. They carry the assumptions of the two-level correction, and they exclude the unresolved temporal-model dependence of Sec.~\ref{sec:tbracket} and the effects of the walls, quenching, the finite volume and discretization, which we cannot quantify.
+
+%==========================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What the field-space estimators buy.} For the neutron, a careful single-field analysis at the weakest field would have given the same central value as O6 (Sec.~\ref{sec:single}). The stencils add diagnostics. Their null test caught the spin-averaging artifact of the archival recipe, a factor of about 2 on these data, which a single strong field partly hides (Sec.~\ref{sec:spinart}). They combine several fields at almost no cost: because the fields share configurations, O6 is only 0.6\% less precise than the weakest field alone. Stencils of different order agree at the measured fields, and the truncation error is bounded within the two-level model (Sec.~\ref{sec:trunc}). And they separate the field from the time dependence: the O6 null test passes at every $t\ge11$ while $\beta_{\rm eff}(t)$ keeps rising, so the remaining problem the diagnostics can see is in Euclidean time, and that separation is what led to the $N\Dl$ interpretation. Covariance-optimized weights behave well when the response lies inside their model, as in the injection tests S1 and S2 for O6 constraints, but they fail badly under misspecification: the wrong sign for the O4 constraint in S2, and catastrophic errors in S3. On the real data BLUE-O4 differs from O6 by 3.3 paired standard errors (Sec.~\ref{sec:trunc}).
+
+\paragraph{Earlier quenched work.} The quenched calculation of Ref.~\cite{Lee2005MagPol}, on a $24^4$ lattice with the Wilson action at the same $\beta$, found $\beta_n=9.4$--17.0 at $m_\pi=0.51$--1.0~GeV, from fits of $c_2B^2+c_4B^4$ mainly to the weakest fields in the time window 12--14, and noted that this was several times the experimental value. We do not have those data. The analyses differ in the fields, the boundary conditions, the time window and the treatment of the spin states, and we cannot say which of these differences matters.
+
+\paragraph{Experiment.} The experimental value is $\beta_n=3.7(1.2)$~\cite{PDG2024}. Our model-corrected values, 3.2--3.7, lie in that range, but the comparison is not a test: the calculation is quenched, the pions are heavy, the valence quarks see walls about 1~fm from the source, and there is no chiral, continuum or infinite-volume extrapolation. For the electric polarizability of the neutron, Dirichlet walls at a comparable distance were found to suppress the value by about 40\% at this box size~\cite{Lujan2016FV}; the corresponding effect on $\beta_M$, in a different geometry, is not known. If the effective coupling is identified with the Hamiltonian coupling, the model paramagnetic term, $\beta^{\rm eff}_{\rm para}=3.5$--4.2, slightly exceeds the corrected value, and the remainder would be a small net diamagnetic contribution, $-0.3$ to $-0.5$. That identification is untested (Sec.~\ref{sec:ndelta}), and a 10--20\% difference between the two couplings would change the remainder by more than its size, so we do not draw a conclusion about the paramagnetic--diamagnetic split. At light quark masses a large diamagnetic pion-cloud contribution is expected, which these heavy-pion, quenched data cannot address.
+
+\paragraph{Comparison with dynamical calculations.} Dynamical $2+1$-flavor calculations with spin-resolved, Landau-projected operators find smaller values: $\beta_n=1.91(12)$ at $m_\pi=702$~MeV falling to 1.27(37) at 296~MeV on the PACS-CS ensembles~\cite{Bignell2020LMP} (1.0--1.2 in the earlier analysis of the same ensembles~\cite{Primer2014}), 2.39(10) at 623~MeV falling to 1.40(22) at 280~MeV~\cite{Kabelitz2024Octet}, and 1.25(6)(6) at 806~MeV~\cite{NPLQCD2015Magnetic}. Our values are about 1.5--3 times larger. The calculations differ in quenching, the walls, the volume, the interpolators and sink projections, and the fit windows, and one ensemble cannot separate these effects. Whether the Euclidean-time build-up of the $N\Dl$ term matters for those calculations is a question about their interpolators, which we cannot answer from our data. Their sink projections and source smearing differ from ours, and the size of the field-induced $\Dl$ admixture in their correlators depends on these overlaps, not only on the gap and the source--sink separation. Reference~\cite{Kabelitz2024Octet} checks single-state isolation in each underlying correlator before forming the energy shift, and notes that a plateau in the shift alone can be misleading. That general warning is not new here. What this paper adds is a specific, field-induced slow component identified through the $\Dl$ channel; the transfer of its admixture between channels, which can fail and can be tested; and a worked example of what that leaves unresolved. A field-induced admixture of the size we find is, however, a small amplitude in each correlator: at the weakest field it is $(g\eta/\Dl)^2\approx0.4$--0.9\% of the neutron term here, decaying with the gap. Isolation tests on the individual correlators need not resolve it, and its effect on the shift grows with $t$ rather than decaying. Three observations would discriminate: the time dependence of the field-even shift beyond the chosen window; the field response of the $\Dl^0$ (or, for the proton, $\Dl^+$) correlators, which carries the neutron's energy if the admixture is present (Sec.~\ref{sec:ndelta}); and fits of the shift with the gap fixed, as in Sec.~\ref{sec:tbracket}. As a rough guide only, in a two-level picture with pure interpolators the fraction of the term present at time $t$ is $1-e^{-\Dl t}$; with the PACS-CS gaps of 220--307~MeV~\cite{PACSCS2009} and windows starting about 0.8~fm after the source this is 60--70\%, compared with 79\% at 338~MeV and 63\% at 693~MeV at the start of our production window.
+
+\paragraph{Outlook.} Three extensions would reduce the uncertainties that remain. Off-diagonal $N$--$\Dl$ correlators in the field would allow a generalized eigenvalue analysis~\cite{Batelaan2023} and remove most of the $\Dl$-mass and excited-state systematics. A second wall separation or volume would expose the boundary effects that the field estimators cannot see, since they are analytic in $B^2$. And the proton needs, in addition, a treatment of its orbital response, which in a walled box is an analytic $B^2$ term indistinguishable from the polarizability in field space (Sec.~\ref{sec:scope}). Toward lighter quarks the field range itself becomes a constraint: the $N\Dl$ exceptional points that bound our truncation error approach the weakest fields available on periodic lattices, and the charged-pion scale $m_\pi^2$, beyond which the weak-field expansion of pion-loop contributions fails~\cite{Tiburzi2008Strong,DeshmukhTiburzi2018}, eventually takes over.
+
+\section{Conclusions}\label{sec:conclusions}
+
+We have applied fixed field-space stencils and their null tests to the field-even response of the neutron, on the same quenched ensemble as the magnetic-moment analysis of Ref.~\cite{Moerschbacher2026FieldSpace}. The methodological results are these.
+\begin{enumerate}
+\item \emph{Stencils and null tests are a cheap, model-light front end.} With spin-resolved data the production stencil combines three fields at a 0.6\% cost in precision relative to the weakest field. The null test caught a spin-averaging artifact in the archival recipe that inflates $\beta_n$ by about a factor of 2, and covariance-optimized weights, by contrast, fail badly when the response model is wrong. The estimators pass injection and bootstrap checks; holding the temporal covariance fixed understates the null-test error by up to a factor of 4.8. Stencils of different order agree at the measured fields to $10^{-4}$; within the two-level model the truncation error is bounded by 0.002--0.010, a sanity check of scale rather than a limiting uncertainty.
+\item \emph{A mass plateau is not a polarizability plateau.} The field-even shift rises with Euclidean time long after the nucleon mass has settled. Its predominantly quadratic field dependence, the response of the $\Dl^0$ correlators, which gain a component decaying with the neutron's energy in the field, and the absence of a time-dependent rise in the $\Dl^{++}$ and $\Dl^-$, which have no nucleon partner, support its interpretation as field-induced $N\Dl$ mixing. The $\Dl$-channel tests need the decuplet correlators of the same run; the gap-fixed neutron fits need only nucleon correlators and the gap. The idea carries over to the proton, but there the orbital and boundary response of the proton and $\Dl^+$ must be treated at the same time. Calculations that fit plateaus a fraction of a fermi from the source may miss part of the paramagnetic term, depending on their interpolators.
+\item \emph{Correcting for the admixture needs a transfer between channels, and that transfer can be tested.} The $\Dl^0$ channel measures an effective coupling; its transfer to the neutron fails when the excited states of the two channels contribute differently to the field-induced overlaps, by up to $\pm1$ in our stress mocks. Paired neutron-only fits with the gap fixed detect such failures, and a calibrated uncertainty built from them gives coverage of 0.98--1.00 at $1.96\sigma$ (0.70--1.00 at $1\sigma$) in every stress scenario we built, with the other inputs held at the data's values. The fitted diagnostic itself depends on the excited-state model and is not a direct measurement of the transfer.
+\item \emph{Worked example.} Within the two-level time model, the bias-corrected estimates are $\beta_n=3.24(26)^{+0.17}_{-0.20}(52)$ at $m_\pi=338$~MeV, rising to $3.73(21)^{+0.17}_{-0.20}(60)$ at 693~MeV, in units of $10^{-4}$~fm$^3$ (statistical, analysis systematic, scale), against uncorrected values of 2.1--2.5. These are conditional estimates. Their analysis errors exclude an unresolved temporal-model ambiguity: neutron-only fits starting at $t=12$ lie higher, by about 1 at the light masses and 0.4 at 693~MeV; the rise of that difference with the start time exceeds its expectation in M2 by 1.6--1.7$\sigma$ (2.0--2.9$\sigma$ in M1 and M3); and the joint four-window pattern at 693~MeV is not reproduced by the baseline mocks M2 and M3 (none of 100 mocks as extreme). If the rise reflects a further slowly decaying field-induced contribution, the asymptotic values are higher. At 693~MeV a conditional spectral bracket gives $[3.58(20),\,3.95(57)]$.
+\end{enumerate}
+The values are quenched, at heavy pion masses, in a single volume with walls, with the field coupled to the valence quarks only, and are not extrapolated. The decisive test of the time-dependence mechanism is a variational analysis with $N$ and $\Dl$ interpolators in the field on dynamical ensembles, which would replace the two-level modelling and the channel transfer by a direct measurement. The field-space methods themselves are general: they apply wherever several field strengths are measured on the same configurations, and they replace the choice of fields and fit form with a test.
+
+\section*{Data and code availability}
+
+The derived energy shifts and jackknife samples, the transition fits, the mock ensembles and the scripts that generate every table and figure are archived at Zenodo, \href{https://doi.org/10.5281/zenodo.24211517}{doi:10.5281/zenodo.24211517}, and maintained at \url{https://github.com/scottmoe-oirg/constrained-field-space-paper2}. The underlying correlators are available from the authors upon reasonable request.
+
+\begin{acknowledgments}
+We thank Andrei Alexandru for writing the propagator and contraction code with which the correlators analyzed here were produced. This work was supported in part by the U.S. Department of Energy under Grant No.~DE-FG02-95ER40907. Most of the calculations were carried out at the DOE-sponsored National Energy Research Scientific Computing Center (NERSC).
+\end{acknowledgments}
+
+\appendix
+\section{Stencil weights and null vectors}
+\label{app:stencils}
+
+On the nodes $x_f=f^2=(1,4,16,64)$ the stencil O$(2n+2)$ uses the first $n+1$ fields and has the Lagrange weights $c_i=\prod_{j\ne i}(0-x_j)/(x_i-x_j)$ (App.~\ref{app:error}). Table~\ref{tab:stencils} lists them with the first moment they do not cancel, which multiplies the leading uncancelled coefficient of Eq.~(\ref{eq:zseries}), and with $\sum|w|$, which sets the noise amplification for uncorrelated inputs.
+
+\begin{table}[h]
+\centering
+\caption{Fixed stencils on $x=(1,4,16,64)$. ``Residual'' is $\sum_iw_ix_i^{n+1}$, the coefficient of the first uncancelled term $c_{n+1}$.}
+\label{tab:stencils}
+\begin{tabular}{lccc}
+\toprule
+stencil & weights $(w_1,w_2,w_4,w_8)$ & residual & $\sum|w|$\\
+\midrule
+O2 & $(1,\,0,\,0,\,0)$ & $1\cdot c_1$ & 1\\
+O4 & $(\tfrac43,\,-\tfrac13,\,0,\,0)$ & $-4\,c_2$ & 1.667\\
+O6 & $(\tfrac{64}{45},\,-\tfrac49,\,\tfrac1{45},\,0)$ & $64\,c_3$ & 1.889\\
+O8 & $(\tfrac{4096}{2835},\,-\tfrac{64}{135},\,\tfrac4{135},\,-\tfrac1{2835})$ & $-4096\,c_4$ & 1.949\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Null vectors.} A null vector annihilates every polynomial the stencil assumes. For O6 it must annihilate $1$, $x$ and $x^2$ on four nodes, which fixes it up to normalization as the third divided difference, $\bm n_6\propto\bigl(\prod_{j\ne i}(x_i-x_j)\bigr)^{-1}$; we use the integer form $\bm n_6=(-64,84,-21,1)$, for which $\bm n_6\cdot\bm x^3=181440$. For O4 the null space of $\{1,x\}$ is two-dimensional, spanned by $(4,-5,1,0)$ and $(20,-21,0,1)$, and the test has $q=2$ in Eq.~(\ref{eq:T2}). The tests are invariant under rescaling of the null vectors.
+
+\paragraph{Laurent stencils.} To estimate $c_0$ in the presence of a term $c_{-1}/f$ (a contribution $\propto|B|$ to the energy), add the constraint $\sum_iw_i/f_i=0$. With the constraints $\{1\to1,\ 1/f\to0,\ x\to0\}$ on $f=1,2,4$ the solution is $(-\tfrac43,3,-\tfrac23,0)$; adding $f\to0$ and using all four fields gives $(-\tfrac83,\tfrac{22}3,-\tfrac{13}3,\tfrac23)$. Both are exact solutions of their linear constraints, which can be checked directly. The $1/|B|$ coefficient quoted in Sec.~\ref{sec:scope} is the corresponding fitted $c_{-1}$.
+
+\section{Fits, jackknife and bootstrap}
+\label{app:errors}
+
+\paragraph{Correlated fits.} For one mass, spin set and field, the data vector stacks the seven slices $t=14,\dots,20$ of $C_0$ and of $C^{a\,{\rm or}\,b}_f$ averaged over the configurations in the sample. Its covariance is the covariance of the mean, $\Sigma=\sum_k(\bm y_k-\bar{\bm y})(\bm y_k-\bar{\bm y})^{\mathsf T}/[N(N-1)]$, including the cross blocks between $C_0$ and $C_f$. The fit minimizes $\bm r^{\mathsf T}\Sigma^{-1}\bm r$ with the full $14\times14$ inverse, evaluated by whitening: with $D={\rm diag}(\Sigma)^{1/2}$ and the correlation matrix $\rho=Q\Lambda Q^{\mathsf T}$, the residuals are multiplied by $W=Q\Lambda^{-1/2}Q^{\mathsf T}$ after scaling by $D^{-1}$. No regularization is applied; the condition number of $\rho$ is about $10^7$, and a fit stops with an error if any eigenvalue is not positive. The null contrast is about 900 times smaller than $z$ and amplifies the optimizer's stopping tolerance: its $p$-value can move by up to 0.02 between fits that agree in $\beta_M$ to $10^{-6}$. Null-test statistics and their $p$-values are therefore quoted from an independent implementation that converges every fit to the exact $\chi^2$ minimum (variable projection with Gauss--Newton polishing); its estimators agree with the production fits to $3\times10^{-6}$ and their errors to $3\times10^{-5}$.
+
+\paragraph{Jackknife.} The configurations, in Monte Carlo order, are grouped into $J$ consecutive bins of 8 ($J=124$ for the 992 neutron configurations, $J=108$ for the 864 configurations common with the $\Dl^0$ data). Replica $j$ omits bin $j$. In every replica the covariance $\Sigma$ is recomputed from the retained configurations and every fit is redone from the production starting values, so the noise of the covariance estimate is part of the replica spread. Central values come from the full sample. Covariances of derived quantities use
+\begin{equation}
+{\rm Cov}(\theta,\varphi)=\frac{J-1}{J}\sum_{j=1}^J(\theta_j-\bar\theta)(\varphi_j-\bar\varphi),
+\end{equation}
+and the field-space covariance $\Sigma_z$ of the $z_f$ entering Eq.~(\ref{eq:T2}) is built in the same way, so that cross-field correlations are kept. In Part~II one jackknife carries every quantity: $m_N$, $m_\Dl$, the neutron shifts, the transition fit and the corrected $\beta_M$ are recomputed in each of the 108 replicas.
+
+\paragraph{Bootstrap.} Each of 500 bootstrap replicates resamples the 124 bins with replacement and reruns the entire production analysis on the resampled ensemble, including its own internal jackknife. This gives a bootstrap distribution of $\beta_{\rm O6}$ and of the null contrast, and for each replicate a jackknife error $\sigma_b$. We report the bootstrap standard deviation, the coverage of the studentized statistic $(\beta_b-\hat\beta)/\sigma_b$ at $1$ and $1.96$, and the quantiles of the replicate null statistics $T_b^2=[(u_b-\hat u)/\sigma_{u,b}]^2$, where $u_b$ is the null contrast of replicate $b$, $\hat u$ its full-sample value and $\sigma_{u,b}$ the replicate's own jackknife error. Centering on $\hat u$ removes the observed contrast, so that, to the accuracy of the bootstrap approximation, the $T_b^2$ follow the null distribution of the statistic and their quantiles calibrate the $F$ reference of Eq.~(\ref{eq:T2}).
+
+\paragraph{Bootstrap of the corrected estimator.} The calibration above concerns the uncorrected estimator. For the final estimator we resample the 108 bins of the 864 common configurations with replacement, 200 times at 338 and at 693~MeV, and rerun the whole chain: the $\Dl$ mass fits, the transition fit, the two-level correction and the constant fit, each with its own internal jackknife. The bootstrap spread of the two-level value is 0.96 times the jackknife error at 338~MeV and 1.11 times at 693~MeV, with studentized coverage 0.70/0.94 and 0.60/0.91 at $1\sigma/1.96\sigma$ (binomial uncertainty about $\pm0.035$). We scale the statistical errors of the corrected values by the larger of 1 and this ratio, interpolated linearly in $m_\pi$. With exactly this convention the studentized coverage at 693~MeV becomes 0.68/0.925, and the empirical 68\% and 95\% quantiles of $|z|$ are 1.00 and 2.02 (0.94 and 2.03 at 338~MeV). The 95\% intervals are therefore up to 4\% narrower than the bootstrap's, which is within the bootstrap's own precision; we keep the Gaussian convention and note the approximation. The bootstrap mean differs from the full-sample value by about $0.1\sigma$ or less. The block-diagonal $\chi^2$ of the transition fit is not used as a goodness-of-fit test; the residuals are instead assessed by the relative $\chi^2$ between fits on the same data (Sec.~\ref{sec:ndelta}), by the pairing test of App.~\ref{app:correction}, and by the mocks, whose transition fits see the real covariance.
+
+\section{Mock ensembles}
+\label{app:mocks}
+
+\paragraph{Truth.} For each spin set $s=a,b$ and field $f$, the mock spectrum is that of
+\begin{equation}
+H_s(f)=\begin{pmatrix}
+m_N+z_{\rm dia}(\eta f)^2\pm\delta_f & w & w_3\\
+w & m_\Dl+\varepsilon_f & 0\\
+w_3 & 0 & m_N+D_3
+\end{pmatrix},
+\end{equation}
+with $w=g\eta f$, $w_3=g_3\eta f$, and the sign of the spin term $\delta_f$ fixed by the set. The neutron interpolator overlaps level~0 and the $\Dl$ interpolator level~1, so the correlators are $\sum_k|U_{0k}|^2e^{-E_kt}$ and $A_f\sum_k|U_{1k}|^2e^{-E_kt}$, with $U$ the eigenvectors. The parameters $m_N$, $g$, $A_f$, $\varepsilon_f$ and $\delta_f$ are calibrated to the step-3 fits on the real data. The diamagnetic term $z_{\rm dia}$ is chosen so that the exact $B^2$ coefficient of the lowest level gives $\beta_{\rm true}=K(z_{\rm dia}-g^2/\Dl-g_3^2/D_3)$, with $\beta_{\rm true}=3.0$, 3.2 and 3.3 at 338, 444 and 693~MeV.
+
+\paragraph{Scenarios.} M1 is the two-level model ($g_3=0$) with no excited states and the $\Dl$ mass from the single-exponential fit 12:18. M2 adds excited states to the neutron and the $\Dl$, $C\to C+a\,e^{-(m+\delta)t}$, from two-exponential fits to the zero-field correlators (neutron 6:22, $\Dl$ 8:22), and takes the true $m_\Dl$ from the two-exponential fit, so that the single-exponential $\Dl$ mass drifts with the window as in the data. The calibration is given in Table~\ref{tab:mockcal}. M3 adds to M2 a third level coupled to the neutron only, with $D_3=0.25$ (530~MeV) and $g_3$ chosen so that it contributes 0.5 to $\beta$.
+
+\paragraph{Stress scenarios.} M4 is M3 with $D_3=1.5\Dl$. M5--M10 extend M2 to the five-level basis $\{N,\Dl,X_3,\Dl^*,N^*\}$, with $X_3$ uncoupled ($g_3=0$) and
+\begin{equation}
+H_s(f)=\begin{pmatrix}
+h_N & w & 0 & w_x & 0\\
+w & h_\Dl & 0 & 0 & w_y\\
+0 & 0 & h_3 & 0 & 0\\
+w_x & 0 & 0 & h_{\Dl^*} & 0\\
+0 & w_y & 0 & 0 & h_{N^*}
+\end{pmatrix},
+\end{equation}
+where $h_N=m_N+z_{\rm dia}(\eta f)^2\pm\delta_f$, $h_\Dl=m_\Dl+\varepsilon_f$, $h_3=m_N+D_3$, $h_{\Dl^*}=m_\Dl+\delta_\Dl+\varepsilon_f$, $h_{N^*}=m_N+\delta_N\pm\delta_f$, $w_x=g_x\eta f$ couples the neutron to the excited $\Dl$, $w_y=g_y\eta f$ couples the excited nucleon to the $\Dl$, and $\delta_N$, $\delta_\Dl$ are the excited-state gaps of M2 (Table~\ref{tab:mockcal}). The interpolators are the vectors $\bm z_N=(1,0,0,0,\sqrt{a_N})$ and $\bm z_\Dl=(0,1,0,\sqrt{a_\Dl},0)$, with $a_N$, $a_\Dl$ the excited-state amplitudes of M2, used at source and sink alike, so the correlators are $\sum_k(\bm z_N\cdot\bm U_k)^2e^{-E_kt}$ and $A_f\sum_k(\bm z_\Dl\cdot\bm U_k)^2e^{-E_kt}$; at zero field they coincide with M2. The couplings are $(g_x,g_y)=(r,r)g$ with $r=0.3,-0.3,0.15,-0.15$ for M5, M6, M9, M10, and $(r,-r)g$ with $r=0.3,-0.3$ for M7, M8. $z_{\rm dia}$ is chosen so that the exact $B^2$ coefficient of the lowest level, which now includes $-g_x^2/(\Dl+\delta_\Dl)$, gives the same $\beta_{\rm true}$ as before; the O6 value of the exact asymptotic levels reproduces it to $10^{-3}$. Seeds for the stress scenarios and the new M2 realizations are disjoint from those of M1--M3.
+
+\begin{table}[h]
+\centering
+\caption{Excited-state calibration of the mocks (lattice units): amplitude $a$ and gap $\delta$ of the excited state relative to the ground state, and the two-exponential $\Dl$ mass.}
+\label{tab:mockcal}
+\begin{tabular}{rccccc}
+\toprule
+$m_\pi$ (MeV) & $a_N$ & $\delta_N$ & $a_\Dl$ & $\delta_\Dl$ & $m_\Dl$\\
+\midrule
+338 & 41.2 & 0.786 & 23.8 & 0.628 & 0.6532\\
+444 & 37.6 & 0.761 & 21.6 & 0.608 & 0.6797\\
+693 & 30.2 & 0.701 & 18.1 & 0.572 & 0.7709\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Noise.} Each mock multiplies the model correlators by $1+\delta$, where $\delta=x/\bar x-1$ are the real per-configuration relative fluctuations of the arrays the analysis reads: both neutron spin sets, the $\Dl^0$ at zero field, and the spin-aligned $\Dl^0$ in the field, on the 864 common configurations. For each mock the 108 bins are mixed by a fresh orthogonal matrix drawn from the Haar measure, the same matrix for every array and every configuration slot within a bin. The binned fluctuations have zero mean, and the mixing preserves their second-moment matrix about the model exactly, across times, fields, spin sets and the neutron and $\Dl$ correlators, together with the autocorrelation within bins, while producing new noise. It does not preserve the centred covariance about each mock's own mean: the rotation moves part of the fluctuation onto the mean, and for $J$ bins $\mathbb{E}[\hat\Sigma_{\rm mock}]=(1-1/J)\,\hat\Sigma_{\rm real}$, the difference being the outer product of the mock's own mean fluctuation. It does not preserve higher moments, so the heavy tails seen in the bootstrap (App.~\ref{app:errors}) are not modeled.
+
+\section{The exact two-level correction}
+\label{app:correction}
+
+\paragraph{Transition fit.} The $\Dl^0$ correlators are combined into spin-aligned sets as for the neutron, using the two stored components with $J_z=\pm\tfrac12$ (Sec.~\ref{sec:ndelta}): $X=\tfrac12[G_{11}(\texttt{PLUS})+G_{22}(\texttt{MINUS})]$ and $Y=\tfrac12[G_{22}(\texttt{PLUS})+G_{11}(\texttt{MINUS})]$ in the archive's field tags, and paired with the neutron sets by their Zeeman energy, $X$ with $a$ and $Y$ with $b$. The pairing is fixed by the data: exchanging it raises $\chi^2/{\rm dof}$ from about 1 to 15--74. For each set and field, the ratio to the zero-field $\Dl$ correlator is fitted to
+\begin{equation}
+\frac{C_X(f,t)}{C_\Dl(0,t)}=A_f\Bigl[(1-s^2)\,e^{-(E_+-m_\Dl)t}+s^2\,e^{-(E_--m_\Dl)t}\Bigr],
+\label{eq:transfit}
+\end{equation}
+where $E_\pm$ are the eigenvalues of $\begin{pmatrix}d&w\\w&m_\Dl+\varepsilon_f\end{pmatrix}$ with $w=g\eta f$, and $s^2$ is the $\Dl$ content of the lower state. The coupling $g$ is common to all fields and both sets; $A_f$ and $\varepsilon_f$ are per field. The fit window is 12:24, and the central fit uses the fields $f=1,2,4$; the fit to all four fields is a systematic variation. The $\chi^2$ is correlated in $t$ within each (set, field) series and block-diagonal between series, because the full covariance, whose series share one common curve, has condition number about $5\times10^{14}$; its weight is re-estimated in every jackknife replica, and errors come from the joint jackknife.
+
+\paragraph{Eigenvalue, not diagonal.} The neutron entry $d$ is fixed by the measured neutron shift. That shift is the lower eigenvalue $E$, which already contains the level repulsion from the $\Dl$; the diagonal entry follows exactly from $(d-E)(m_\Dl+\varepsilon_f-E)=w^2$,
+\begin{equation}
+d=E+\frac{w^2}{m_\Dl+\varepsilon_f-E}.
+\end{equation}
+Using $E$ itself as the diagonal entry counts the mixing twice (Sec.~\ref{sec:mocks}).
+
+\paragraph{Correction of the neutron effective shift.} The neutron interpolator overlaps the lower state with weight $1-s^2$ and the upper with $s^2$, so its correlator is proportional to $(1-s^2)e^{-E_-t}+s^2e^{-E_+t}$, and the ratio effective shift $\dm_{\rm eff}(t)=\ln[R(t)/R(t+1)]$, with $R=C_f/C_0$, exceeds the asymptotic shift by a known amount. The corrected shift per set and field is
+\begin{equation}
+\dm_\infty(t)=\dm_{\rm eff}(t)-\ln\frac{1-s^2+s^2e^{-Dt}}{1-s^2+s^2e^{-D(t+1)}},
+\label{eq:dminf}
+\end{equation}
+with $D=E_+-E_-$, after which the spin sets are averaged and O6 is applied, giving $\beta_\infty(t)$. The correction is exact in the two-level model at every field, not only at $\mathcal O(B^2)$. The corrected value at $t=14$ coincides, to $2\times10^{-4}$ in $\beta$, with the lower bound of the conditional bracket (Sec.~\ref{sec:tbracket}).
+
+\paragraph{General overlaps.} The two preceding paragraphs assume that each interpolator creates only its own basis state. Real interpolators create towers of states, and the source and sink operators need not be the same. Let $|\pm\rangle$ be the two low-lying field eigenstates, with gap $D$. In a correlator of interpolator $O$ the state $|k\rangle$ enters with coefficient $Z^{\rm snk}_{Ok}\bar Z^{\rm src}_{Ok}$, where $Z^{\rm snk}_{Ok}=\langle0|O^{\rm snk}|k\rangle$ and $\bar Z^{\rm src}_{Ok}=\langle k|O^{\rm src\dagger}|0\rangle$; for identical source and sink operators this is $|Z_{Ok}|^2$. The neutron ratio contains the upper state with relative weight
+\begin{equation}
+\rho_N=\frac{Z^{\rm snk}_{N+}\bar Z^{\rm src}_{N+}}{Z^{\rm snk}_{N-}\bar Z^{\rm src}_{N-}},
+\end{equation}
+and the correction of Eq.~(\ref{eq:dminf}) depends on $\rho_N$ and $D$ only; the asymptotic shift, and hence $\beta_\infty$, depends on neither. The transition fit measures instead the relative weight of the lower state in the $\Dl$ correlator, $\rho_\Dl=Z^{\rm snk}_{\Dl-}\bar Z^{\rm src}_{\Dl-}/(Z^{\rm snk}_{\Dl+}\bar Z^{\rm src}_{\Dl+})$. To first order in the field, for either operator $X\in\{{\rm snk},{\rm src}\}$,
+\begin{equation}
+\frac{Z^X_{N+}}{Z^X_{N-}}=\theta\,(1+\kappa^X_N),\qquad \frac{Z^X_{\Dl-}}{Z^X_{\Dl+}}=-\theta\,(1+\kappa^X_\Dl),
+\label{eq:kappas}
+\end{equation}
+with $\theta\simeq w/\Dl$ the ground-state mixing angle (each perturbed state normalized to unit overlap with its unperturbed state) and
+\begin{equation}
+\begin{split}
+\kappa^X_N&=\sum_{r\ge1}\frac{Z^X_{N_r}}{Z^X_{N_0}}\frac{\langle N_r|V|\Dl\rangle}{\langle N|V|\Dl\rangle}\frac{\Dl}{\Dl-\Dl_{N_r}},\\
+\kappa^X_\Dl&=\sum_{r\ge1}\frac{Z^X_{\Dl_r}}{Z^X_{\Dl_0}}\frac{\langle\Dl_r|V|N\rangle}{\langle\Dl|V|N\rangle}\frac{\Dl}{\Dl+\Dl_{\Dl_r}},
+\end{split}
+\end{equation}
+where $V$ is the magnetic perturbation, $\bar\kappa$ denotes the complex conjugate, $N_r$ and $\Dl_r$ are the excited states of each sector that the operators create, and $\Dl_{N_r}$, $\Dl_{\Dl_r}$ are their excitation energies. Hence $\rho_N=\theta^2(1+\kappa^{\rm snk}_N)(1+\bar\kappa^{\rm src}_N)$ and $\rho_\Dl=\theta^2(1+\kappa^{\rm snk}_\Dl)(1+\bar\kappa^{\rm src}_\Dl)$. The $\kappa$'s collect the excited-state contributions to the field-induced overlaps; they do not decay with $t$, because they multiply the low-lying exponentials. The transition fit therefore measures an effective coupling, $g_{\rm eff}=g[(1+\kappa^{\rm snk}_\Dl)(1+\bar\kappa^{\rm src}_\Dl)]^{1/2}$, and the correction applied to the neutron is right only if the products of source and sink factors agree, $(1+\kappa^{\rm snk}_N)(1+\bar\kappa^{\rm src}_N)=(1+\kappa^{\rm snk}_\Dl)(1+\bar\kappa^{\rm src}_\Dl)$; Eqs.~(\ref{eq:transfit}) and (\ref{eq:dminf}) are the special case in which all $\kappa$'s vanish. For distinct source and sink operators the products need not be real and positive, so the positivity statements of Sec.~\ref{sec:tbracket} then require, in addition, that these coefficients be non-negative (condition (i) there). The coupling of Table~\ref{tab:transition}, the transition moment and $\beta^{\rm eff}_{\rm para}$ derived from it are effective in this sense: the transfer test of Sec.~\ref{sec:tbracket} checks only the ratio of the two products, not their relation to the Hamiltonian coupling $g$. In the archived correlators the source is the local interpolator at a single point and the sink the same local interpolator summed over the time slice (Sec.~\ref{sec:setup}). Without the walls and the field these would give the same spectral weights as identical operators; here both break translation invariance, so source and sink are genuinely different operators, the general form above applies, and the non-negativity of the field-induced weights is an assumption (condition (i) of Sec.~\ref{sec:tbracket}). The mocks M5--M10 (Sec.~\ref{sec:mocks}) use identical source and sink operators, a simplification for this setup.
+
+\section{The two-level energy shift as a Stieltjes function}
+\label{app:stieltjes}
+
+\paragraph{Stieltjes functions.} A function of $x$ is a Stieltjes function with cut beginning at $-x_c<0$ if
+\begin{equation}
+F(x)=\int_{x_c}^{\infty}\frac{\mathrm{d}\mu(t)}{t+x},\qquad \mathrm{d}\mu\ge0 ,
+\label{eq:Sdef}
+\end{equation}
+a superposition of simple poles at $x=-t\le-x_c$ with non-negative weights. Such an $F$ is analytic off $(-\infty,-x_c]$, positive and completely monotone for $x>0$ [$(-1)^nF^{(n)}\ge0$], and its Taylor series about $x=0$ has radius $x_c$, with coefficients $(-1)^km_k$, $m_k=\int\mathrm{d}\mu/t^{k+1}\ge0$. The weight is the discontinuity across the cut, $\mathrm{d}\mu/\mathrm{d}t=-\pi^{-1}\Im F(-t+i0)$~\cite{BakerGM}. In the scaled variables $t=x_c s$, $u=x/x_c$, Eq.~(\ref{eq:Sdef}) reads $F=\int_1^\infty\varrho(s)\,\mathrm{d}s/(s+u)$ with $\mathrm{d}\mu(t)=\varrho(t/x_c)\,\mathrm{d}t$.
+
+\paragraph{Setup.} A uniform field along $\hat z$ conserves $J_z$, so the neutron $|n,m\rangle$ ($J^P=\tfrac12^+$) mixes only with the $|\Dl^0,m\rangle$ ($\tfrac32^+$) of the same $m=\pm\tfrac12$. Parity and angular momentum allow M1 and E2 transitions, but a uniform static field couples only to the magnetic dipole. The off-diagonal element is
+\begin{equation}
+w=\mu_{N\Dl}B=g\,\eta f,\qquad g=\frac{3\mu_{N\Dl}}{e\,a},
+\end{equation}
+with $\mu_{N\Dl}=\langle\Dl^0,\tfrac12|\mu_z|n,\tfrac12\rangle$ (in the SU(6) quark model $\tfrac{2\sqrt2}{3}\mu_p$). We neglect the diagonal Zeeman terms (the \emph{pure} two-level model) and write $\Dl=m_\Dl-m_N$. With $E=m_N+\epsilon$, the secular equation of $H=\begin{pmatrix}m_N&w\\w&m_\Dl\end{pmatrix}$ gives
+\begin{equation}
+\epsilon_\pm=\frac\Dl2\pm\sqrt{\frac{\Dl^2}{4}+w^2},
+\label{eq:eps}
+\end{equation}
+and the neutron is $\dm=\epsilon_-<0$, pushed down by level repulsion. The mixing angle obeys $\tan2\theta=2w/\Dl$. For $w\ll\Dl$, $\dm\simeq-w^2/\Dl$, so
+\begin{equation}
+c_0=-\frac{g^2}{\Dl},\qquad \beta_{\rm para}=|K|\frac{g^2}{\Dl}.
+\label{eq:betapara}
+\end{equation}
+
+\paragraph{Closed form.} With $x_c=(\Dl/2g\eta)^2$, $\fc=\sqrt{x_c}=\Dl/(2g\eta)$ and $u=x/x_c=(f/\fc)^2$, we have $g^2\eta^2x=\Dl^2u/4$, so $\dm=\tfrac\Dl2(1-\sqrt{1+u})$, and rationalising,
+\begin{equation}
+z(u)=\frac{\dm}{\eta^2x}=-\frac{2g^2}{\Dl}\,\varphi(u),\qquad \varphi(u)=\frac{1}{1+\sqrt{1+u}} .
+\label{eq:phi}
+\end{equation}
+$\varphi(0)=\tfrac12$ reproduces Eq.~(\ref{eq:betapara}).
+
+\paragraph{Analytic structure and radius.} $\varphi$ is analytic except for the branch point of $\sqrt{1+u}$ at $u=-1$ and its cut $u\le-1$. In terms of the field, $u=-1$ is $f=\pm i\fc$: an imaginary field at which $w^2=-\Dl^2/4$ and the two levels of Eq.~(\ref{eq:eps}) coincide, an exceptional point. The Taylor series in $B^2$ therefore converges for $|f|<\fc$ and diverges beyond, for real fields too. Nothing happens at the real field $f=\fc$: the energy is smooth there, and the $\Dl$ admixture is $\sin^2\theta=(1-1/\sqrt2)/2\approx15\%$. Nor does $\fc$ limit which fields a stencil may use (App.~\ref{app:error}).
+
+\paragraph{Spectral representation.} At $u=-s\pm i0$ with $s>1$, $\sqrt{1+u}=\pm i\sqrt{s-1}$, so $\varphi(-s+i0)=(1-i\sqrt{s-1})/s$ and the weight is
+\begin{equation}
+\varrho(s)=\frac{\sqrt{s-1}}{\pi s}\ \ge0,\qquad
+\varphi(u)=\int_1^\infty\frac{\varrho(s)\,\mathrm{d}s}{s+u}.
+\label{eq:rho}
+\end{equation}
+To verify, substitute $s=1+\sigma^2$ and $a=\sqrt{1+u}$:
+\begin{equation}
+\begin{split}
+\int_1^\infty\frac{\varrho(s)\,\mathrm{d}s}{s+u}
+&=\frac2\pi\int_0^\infty\frac{\sigma^2\,\mathrm{d}\sigma}{(1+\sigma^2)(a^2+\sigma^2)}\\
+&=\frac{2}{\pi}\,\frac{1}{a^2-1}\left[\frac{a\pi}{2}-\frac\pi2\right]=\frac1{1+a},
+\end{split}
+\end{equation}
+using partial fractions in $\sigma^2$ and $\int_0^\infty\mathrm{d}\sigma/(a^2+\sigma^2)=\pi/2a$; $u=0$ follows by continuity. Hence $-z$ is a positive multiple of a Stieltjes function of $x$, Eq.~(\ref{eq:Sdef}) with $\mathrm{d}\mu(t)=(2g^2/\Dl)\,\varrho(t/x_c)\,\mathrm{d}t$, and
+\begin{equation}
+\int_1^\infty\frac{\varrho(s)}{s}\,\mathrm{d}s=\varphi(0)=\frac12 .
+\label{eq:m0}
+\end{equation}
+
+\paragraph{Numbers.} With the central values at 338~MeV ($\Dl$ window 14:20, the three-field coupling of Table~\ref{tab:transition}), $g=5.468$ and $\Dl=0.11232$ (237.7~MeV), so $\fc=7.53$ and $\beta^{\rm eff}_{\rm para}=3.50$. The ratio $z_f/c_0=2\varphi(u)$ is 0.9956, 0.9830, 0.9379 and 0.8133 at $f=1,2,4,8$: a single field at $f=4$ or 8 would underestimate the paramagnetic term by 6\% or 19\%.
+
+\section{The exact error of a stencil}
+\label{app:error}
+
+\paragraph{Stencils are Lagrange extrapolation.} A stencil $\mathcal L[h]=\sum_{i=0}^nc_ih(x_i)$ exact for polynomials of degree $\le n$ in $x$ has $\sum_ic_ix_i^k=\delta_{k0}$ ($k\le n$). The unique solution is $c_i=\ell_i(0)$, the Lagrange basis polynomials at zero, so $\mathcal L[h]=P_n(0)$ with $P_n$ the interpolant of $h$ at the nodes. For O6 on $x=1,4,16$:
+$c_0=\frac{(0-4)(0-16)}{(1-4)(1-16)}=\frac{64}{45}$, $c_1=\frac{(0-1)(0-16)}{(4-1)(4-16)}=-\frac49$, $c_2=\frac{(0-1)(0-4)}{(16-1)(16-4)}=\frac1{45}$.
+
+\paragraph{Lemma 1 (Newton).} For $h$ defined at distinct $x_0,\dots,x_n,v$, $h(v)-P_n(v)=h[x_0,\dots,x_n,v]\prod_i(v-x_i)$, with divided differences
+\begin{equation*}
+h[y_0,\dots,y_k]=\frac{h[y_1,\dots,y_k]-h[y_0,\dots,y_{k-1}]}{y_k-y_0}.
+\end{equation*} \emph{Proof:} the Newton interpolant on the $n+2$ points is $P_{n+1}(y)=P_n(y)+h[x_0,\dots,x_n,v]\prod_i(y-x_i)$, and $P_{n+1}(v)=h(v)$. The formula is exact; no intermediate point appears.
+
+\paragraph{Lemma 2 (divided differences of a pole).} For $h_t(x)=1/(t+x)$, $h_t[y_0,\dots,y_k]=(-1)^k/\prod_{j=0}^k(t+y_j)$. \emph{Proof:} by induction; with $Q=\prod_{j=1}^{k-1}(t+y_j)$,
+\begin{equation*}
+\begin{split}
+h_t[y_0,\dots,y_k]&=\frac{(-1)^{k-1}}{Q}\,\frac{1}{y_k-y_0}\Bigl[\frac1{t+y_k}-\frac1{t+y_0}\Bigr]\\
+&=\frac{(-1)^{k-1}}{Q}\,\frac{-1}{(t+y_0)(t+y_k)}.
+\end{split}
+\end{equation*}
+
+\paragraph{Lemma 3 (one pole).} For $t>0$ and nodes $x_i>0$,
+\begin{equation}
+\mathcal L[h_t]-h_t(0)=-\frac1t\prod_{i=0}^n\frac{x_i}{t+x_i}.
+\label{eq:onepole}
+\end{equation}
+\emph{Proof:} Lemma~1 at $v=0$ and Lemma~2 with the $n+2$ points $x_0,\dots,x_n,0$ give $h_t(0)-P_n(0)=\frac{(-1)^{n+1}}{t\prod_i(t+x_i)}\prod_i(-x_i)=\frac1t\prod_i\frac{x_i}{t+x_i}$.
+
+\paragraph{The error for a Stieltjes response.} A finite linear combination passes through the integral (\ref{eq:Sdef}), so
+\begin{equation}
+\mathcal L[F]-F(0)=-\int_{x_c}^{\infty}\frac{\mathrm{d}\mu(t)}{t}\prod_{i=0}^n\frac{x_i}{t+x_i}.
+\label{eq:Ferr}
+\end{equation}
+For the two-level response, $z=-F$ with the weight of App.~\ref{app:stieltjes}, and $\beta=Kz$ with $K<0$, so in the scaled variables
+\begin{equation}
+\delta\beta\equiv\beta_{\mathcal L}-\beta=-2\beta_{\rm para}\int_1^\infty\frac{\varrho(s)}{s}\prod_{i=0}^n\frac{u_i}{s+u_i}\,\mathrm{d}s .
+\label{eq:dbeta}
+\end{equation}
+
+\paragraph{Consequences.}
+(i) \emph{Sign.} The integrand is non-negative: for a pure Stieltjes response the stencil always underestimates $\beta$. This does not extend to the full response, which includes spin splitting and the diamagnetic term.
+(ii) \emph{Bound.} For $t\ge x_c$, $x_i/(t+x_i)\le x_i/(x_c+x_i)=u_i/(1+u_i)$. Pulling the product out of Eq.~(\ref{eq:Ferr}) gives $|\mathcal L[F]-F(0)|\le F(0)\prod_iu_i/(1+u_i)$ for every Stieltjes response with cut beyond $x_c$, and with Eq.~(\ref{eq:m0}),
+\begin{equation}
+|\delta\beta|\le\beta_{\rm para}\prod_{i=0}^n\frac{u_i}{1+u_i}.
+\label{eq:bound}
+\end{equation}
+(iii) \emph{Adding a node never hurts.} A further node multiplies the integrand by $u/(s+u)<1$ at every $s$, for any $u>0$, including nodes beyond the radius; such a node gains little, and nodes well inside the disk gain most.
+
+\paragraph{Numbers.} For O6 in the pure model, Eq.~(\ref{eq:dbeta}) gives $\delta\beta=-0.00008$ at 338~MeV ($\fc=7.53$) and $-0.0005$ at 693~MeV ($\fc=5.42$). Direct evaluation $2\beta_{\rm para}(\tfrac12-\sum_ic_i\varphi(u_i))$ agrees with the integral to $10^{-16}$. The bound (\ref{eq:bound}) is 0.0009 and 0.0059, about ten times the exact error in the pure model, because it evaluates every factor at the edge of the cut. Section~\ref{sec:trunc} quotes it with the spin-split radius lowered by $2\sigma$.
+
+\section{Numerical checks of the truncation bound}
+\label{app:numerics}
+
+\paragraph{Multi-level models.} The exact stencil bias $b=1-\sum_iw_iz(f_i)/z(0)$ was evaluated for eleven Hamiltonians, with the neutron coupled to one or more $\Dl$-like levels by matrix elements $\propto g\eta f$ (calibrated to 338~MeV with the $\Dl$ window 12:18: $g=5.247$, gap 0.1195 in lattice units; models 5 and 6 use the fitted parameters of that window: $g=5.247$, gap 0.1195, neutron diagonal $\pm\mu f+qf^2$ with $\mu=5.573\times10^{-3}$ and $q=1.372\times10^{-4}$, $\Dl$ diagonal $e_2f^2$ with $e_2=-5.34\times10^{-6}$; model 5 omits the $\pm\mu f$ term): (1) the two-level model; (2)--(4) star models, in which the neutron couples to every level and the levels do not couple to each other: a second level at $6.3\Dl$ with coupling $g$, a second level at $1.5\Dl$ with coupling $2g$, and the neutron with three levels at $\Dl$, $3\Dl$, $5\Dl$ with couplings $g$, $g$, $g/2$; (5) the two-level model with diagonal $f^2$ terms on both levels; (6) the measured model, with the neutron's spin splitting and the diagonal shift of the $\Dl$, averaged over the two spin sets; and (7)--(11) loop models, in which a second level also couples to the $\Dl$. Listed as (gap of the second level; its coupling to the neutron; its coupling to the $\Dl$), all couplings positive, they are (7) $(3\Dl;\,g;\,g/2)$, (8) $(3\Dl;\,g;\,g)$, (9) $(1.5\Dl;\,2g;\,g)$, (10) $(6.3\Dl;\,g;\,g)$ and (11) $(3\Dl;\,g;\,2g)$. The complete Hamiltonians, radii and results are in the machine-readable file \texttt{appG\_models.json} of the code package. Each $z$ is the field-even energy $\tfrac12[E_0(f)+E_0(-f)]$ divided by $(\eta f)^2$, with $E_0$ the lowest eigenvalue from a symmetric eigensolver at 50 significant digits, and $z(0)$ is taken at $f=10^{-18}\fc$. For each model 300 node sets were drawn: 2--5 fields, log-uniform between $0.05\fc$ and $4\fc$, with each model's own radius $\fc$ from its nearest exceptional point. The exceptional points are the roots in $f$ of the discriminant of $\det[H(f)-E]$, found from its values on a circle by FFT and polished by Newton iteration; a root counts only if the ground state, continued along the ray from $f=0$, is one of the two coalescing levels there. Recomputing the eleven radii from the specification file reproduces the stored values. The weights are the exact Lagrange weights at $x=0$. The criterion is $|b|\le\prod_iu_i/(1+u_i)$, $u_i=(f_i/\fc)^2$. It held in all 3300 cases, with the largest ratio $|b|/\text{bound}=0.53$; the sign of $b$ was negative in up to 93\% of the node sets of the loop and spin-split models. Loop models evaluated on $E_0(+f)$ alone, without the field-even average, have a field-odd part that no stencil in $B^2$ removes and violate the bound; they do not describe the field-even shift used here.
+
+\paragraph{Stieltjes-constrained bracket.} The input is the corrected reduced shift $z_f$ of the production analysis (coupling from $f=1,2,4$, transition window 12:24, $\Dl$ window 14:20, exact two-level correction per spin set and field), averaged over $t=14$--20. The response is modeled as $-z(x)=c+\sum_j\mu_j/(S_j+x)$ with $c$ free, $\mu_j\ge0$ and 900 logarithmically spaced $S_j\in[S_{\min},10^7S_{\min}]$, $S_{\min}=f_{\min}^2$. It must match the data with $e_1=0$ (the free constant absorbs the common mode) and $|e_i|\le k\,\sigma[z_i-z_1]$, the jackknife errors of the field-to-field differences. The extremes of $z(0)$ are two linear programs (HiGHS), solved for the full sample and for every jackknife replica; a set of constraints is accepted if the program is feasible. With $k=0$ the discretized constraints are infeasible, at every grid tested; this does not by itself prove that no continuous Stieltjes measure fits the data exactly. With $k=1$ and 2 the program is feasible in every replica. The tolerances are componentwise bounds on correlated field differences, so $k=1$ and 2 do not define joint 68\% and 95\% regions, and fixing the first field anchors the common mode: the intervals measure extrapolation sensitivity under the stated assumptions, not the statistical uncertainty of $\beta_M$. The interval is a property of the discretized family; changing the number of nodes from 225 to 14\,400 and the upper cutoff from $10^5S_{\min}$ to $10^9S_{\min}$ changes its ends by less than $10^{-5}$ in $\beta$. With $f_{\min}$ at each mass's spin-split radius lowered by $2\sigma$ (6.4 and 4.8), the range is 0.0055 and 0.011 wide at 338~MeV ($k=1,2$) and 0.0029 and 0.0067 at 693~MeV, in units of $\beta$, and contains O6 in every case; lowering $f_{\min}$ to 4 widens it by at most 0.002.
+
+\bibliography{field_space_paper2_refs}
+
+\end{document}

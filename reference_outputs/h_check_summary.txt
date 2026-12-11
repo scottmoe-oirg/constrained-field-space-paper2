@@ -1,0 +1,14 @@
+
+338 MeV (J = 108):  V0 = paper 2 model; V1 + h; V2 + h + Delta0 Zeeman; V3 + h + Zeeman + g3
+  V0: g = 5.468(0.178)  beta_inf(14..20) = 3.220(0.344)  chi2 = 63.2
+  V1: g = 5.480(0.315)  beta_inf(14..20) = 3.222(0.349)  chi2 = 63.2  h = 0.49(7.04)  | shift vs V0: dg = +0.011(0.166)  dbeta = +0.002(0.030)
+  V2: g = 5.480(0.315)  beta_inf(14..20) = 3.222(0.349)  chi2 = 63.2  h = 0.42(7.32)  | shift vs V0: dg = +0.012(0.167)  dbeta = +0.002(0.031)
+  V3: g = 5.481(0.321)  beta_inf(14..20) = 3.223(0.349)  chi2 = 63.2  h = 0.37(7.46)  | shift vs V0: dg = +0.013(0.175)  dbeta = +0.002(0.032)
+  paper 2 correction() reproduced: max |diff| over replicas = 0.0e+00
+
+693 MeV (J = 108):  V0 = paper 2 model; V1 + h; V2 + h + Delta0 Zeeman; V3 + h + Zeeman + g3
+  V0: g = 4.760(0.088)  beta_inf(14..20) = 3.665(0.210)  chi2 = 73.0
+  V1: g = 4.829(0.118)  beta_inf(14..20) = 3.702(0.221)  chi2 = 67.3  h = 4.27(1.99)  | shift vs V0: dg = +0.069(0.037)  dbeta = +0.037(0.020)
+  V2: g = 4.831(0.119)  beta_inf(14..20) = 3.703(0.221)  chi2 = 67.1  h = 4.67(2.14)  | shift vs V0: dg = +0.070(0.037)  dbeta = +0.037(0.021)
+  V3: g = 4.806(0.115)  beta_inf(14..20) = 3.689(0.218)  chi2 = 66.9  h = 5.28(2.20)  | shift vs V0: dg = +0.045(0.036)  dbeta = +0.024(0.020)
+  paper 2 correction() reproduced: max |diff| over replicas = 0.0e+00

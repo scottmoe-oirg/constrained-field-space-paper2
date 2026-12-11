@@ -13,12 +13,12 @@ from style import *
 a = pd.read_csv(P2ROOT+'/andrei_faithful.csv'); a['t0'] = a.window.str.split(':').str[0].astype(int)
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True, constrained_layout=True)
 for ax, mpi in zip(axs, (337.7, 693.0)):
-    for corr, c in (('spin-averaged', ORANGE), ('spin-resolved', BLUE)):
+    for corr, c, nm in (('spin-averaged', ORANGE, 'arithmetic spin average'), ('spin-resolved', BLUE, 'spin-resolved')):
         s = a[(a.mpi == mpi) & (a['corr'] == corr)].sort_values('t0')
-        ax.errorbar(s.t0-0.12, s.beta_8B_fac, yerr=s.se_8B, fmt='s', ms=3.6, color=c, mfc=SURF, elinewidth=1, capsize=0, label=f'{corr}, 8B alone')
-        ax.errorbar(s.t0+0.12, s.beta_O6, yerr=s.se_O6, fmt='o', ms=3.8, color=c, elinewidth=1, capsize=0, label=f'{corr}, O6')
-    ax.axvline(15, color=INK2, lw=0.7, ls=':'); ax.text(15.2, 0.3, 'conventional\nwindow 15:33', fontsize=7, color=INK2)
+        ax.errorbar(s.t0-0.12, s.beta_8B_fac, yerr=s.se_8B, fmt='s', ms=3.6, color=c, mfc=SURF, elinewidth=1, capsize=0, label=f'{nm}, $f$ = 8 alone')
+        ax.errorbar(s.t0+0.12, s.beta_O6, yerr=s.se_O6, fmt='o', ms=3.8, color=c, elinewidth=1, capsize=0, label=f'{nm}, O6')
+    ax.axvline(15, color=INK2, lw=0.7, ls=':'); ax.text(15.2, 0.3, 'archival\nwindow 15:33', fontsize=7, color=INK2)
     ax.set_xlabel('window start $t_0$ (window $t_0$:48$-t_0$)'); ax.set_title(f'$m_\\pi$ = {mpi:.0f} MeV', loc='left', fontsize=9.5, color=INK); clean(ax)
-axs[0].set_ylabel(r'$\beta_M^{\,n}$ ($10^{-4}$ fm$^3$)'); axs[0].set_ylim(0, 8)
+axs[0].set_ylabel(r'$\beta_M^{\,n}$ ($10^{-4}$ fm$^3$)'); axs[0].set_ylim(0, 9.6)
 h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, frameon=False, fontsize=7.3, loc='outside lower center', ncol=4)
-fig.savefig('fig4_spin_artefact.pdf'); fig.savefig('fig4_spin_artefact.png', dpi=110)
+fig.savefig('fig4_spin_artefact.pdf', metadata={'CreationDate': None}); fig.savefig('fig4_spin_artefact.png', dpi=110)

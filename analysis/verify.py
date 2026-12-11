@@ -260,6 +260,37 @@ def t_appendix():
     msgs.append(f'Q test p {pv}')
     REPORT.append(('App. E, App. G, Sec. IV E/F numbers', ok, msgs if not ok else msgs))
 
+def t_text():
+    """Numbers quoted in the running text and appendices (draft 17 additions)."""
+    t = open(TEX).read(); msgs = []; ok = True
+    def need(sub, what):
+        nonlocal ok
+        if sub not in t: ok = False; msgs.append(f'missing {what}: {sub}')
+    # paired cross-field check of the time rise (time_field_check.py), window 10:20
+    T = ld('time_field_check.json')
+    for k, d in (('00', (3, 2, 2)), ('05', (3, 3, 2))):
+        w = T[k]['windows']['10:20']
+        for i, dd in zip((1, 2, 3), d): need(pe(w['ratio'][i], w['ratio_se'][i], dd), f'time-field ratio {k} f={[1,2,4,8][i]}')
+    # O6 vs weakest-field precision cost and stencil agreement (production.csv)
+    P = pd.read_csv(J('production.csv')); c = P.O6_se/P.f1_se-1
+    need(f'{100*c.min():.2f}--{100*c.max():.2f}\\%', 'O6/f1 error range')
+    dmax = max((P.O4-P.O6).abs().max(), (P.O8-P.O6).abs().max())
+    need('$4\\times10^{-5}$', 'stencil agreement'); ok &= round(dmax*1e5) == 4
+    msgs.append(f'max |O4-O6|,|O8-O6| = {dmax:.2e}')
+    # App. F signed bias, direct evaluation
+    S = ld('step5_v4.json'); K = 0.013151; eta = 0.001364
+    phi = lambda u: 1/(1+math.sqrt(1+u)); W = (64/45, -4/9, 1/45)
+    for k, ref in (('00', -0.00008), ('05', -0.0005)):
+        g, D = S[k]['g'], S[k]['gap']; fc = D/(2*g*eta); bp = K*g*g/D
+        db = 2*bp*(sum(w*phi((f/fc)**2) for w, f in zip(W, (1, 2, 4)))-0.5)
+        ok &= db < 0 and abs(db-ref)/abs(ref) < 0.1; msgs.append(f'App F delta beta {k}: {db:.3e}')
+    need('\\delta\\beta=2\\beta_{\\rm para}[\\sum_ic_i\\varphi(u_i)-\\tfrac12]', 'App F sign')
+    # sqrt(sum w^2) of the stencils
+    for v in ('1.374', '1.490', '1.521'): need(v, 'sqrt(sum w^2)')
+    # Fig. 1 p-values come from the same exact-minimum output as Table III
+    E = ld('t2fix', 'indep_beta_k00_k05.json'); need(f"{E['k05_fixed']['p_O6']*1e4:.1f}\\times10^{{-4}}", 'fixed-cov p (Table III)')
+    REPORT.append(('Text numbers (time-field ratios, precision cost, App. F sign, stencil norms)', ok, msgs if not ok else msgs))
+
 def RECIPE(A, C, k):
     """Archival notebook recipe (spin-averaged, 8B alone, archival factor 0.013047, window 15:33), its range over the 13
     symmetric windows, the same with spin-resolved correlators, and spin-averaged O6 (factor 0.013151)."""
@@ -269,7 +300,7 @@ def RECIPE(A, C, k):
     return [pe(w.beta_8B_fac, w.se_8B, 2), f'{sa.beta_8B_fac.min():.2f}--{sa.beta_8B_fac.max():.2f}', pe(x.beta_8B_fac, x.se_8B, 2),
             pe(w.beta_O6, w.se_O6, 2)]
 if __name__ == '__main__':
-    for f in (t_ensemble, t_injection, t_errcal, t_mocks, t_stress, t_recipes, t_partners, t_transition, t_twostate, t_diag, t_ovcov, t_budget, t_stencils, t_appendix):
+    for f in (t_ensemble, t_injection, t_errcal, t_mocks, t_stress, t_recipes, t_partners, t_transition, t_twostate, t_diag, t_ovcov, t_budget, t_stencils, t_appendix, t_text):
         try: f()
         except Exception as e: REPORT.append((f.__name__, False, [f'error: {e!r}']))
     n_ok = sum(1 for _, ok, _ in REPORT if ok)

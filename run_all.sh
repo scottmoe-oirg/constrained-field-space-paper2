@@ -39,6 +39,7 @@ fi
 
 log "4  bias correction (M1-M3), transition table, partner control"
 python3 step5_v3.py > /dev/null; python3 p2_v3_numbers.py > /dev/null
+python3 time_field_check.py > /dev/null
 python3 delta_partner_v3.py > /dev/null
 for p in n-D0 p-D+ p-D++ n-D-; do python3 transition_check.py $p 00 > /dev/null; done
 log "5  paired neutron-only fits, diagnostics, sigma_ov, budget/results, coverage, stress summary, window test"

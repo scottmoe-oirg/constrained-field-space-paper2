@@ -27,6 +27,8 @@ for k in ('00', '05'):
         p_boot=float((Tb >= pr['T2']).mean()), q95_Tb=float(np.quantile(Tb, .95)), q95_F=q95F,
         frac_Tb_gt_q95F=float((Tb > q95F).mean()),
         sd_ub_over_se_prod=float(ub.std(ddof=1)/pr['se_u']), sd_ub_over_se_fixed=float(ub.std(ddof=1)/fx['se_u']),
+        mad_ub_over_se_prod=float(1.4826*np.median(np.abs(ub-np.median(ub)))/pr['se_u']),
+        mad_ub_over_se_fixed=float(1.4826*np.median(np.abs(ub-np.median(ub)))/fx['se_u']),
         p_boot_stability=json.dumps(stab)))
 d = pd.DataFrame(rows); d.to_csv('step2_error_calibration.csv', index=False)
 pd.set_option('display.width', 250); print(d.T.to_string())

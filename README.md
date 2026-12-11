@@ -13,7 +13,8 @@ Every table and figure in the paper can be regenerated from the binned correlato
 | `analysis/` | All analysis scripts (Python), the shell drivers for the mock ensembles, and `verify.py` |
 | `reference_outputs/` | The outputs of a full run: transition fits, jackknife samples, mock ensembles, bootstraps, App. G models and figures. The paths mirror the work tree |
 | `inputs/SHA256SUMS` | Checksums of the 32 binned input arrays (`data/`, `data_dec/`) |
-| `manuscript/field_space_paper2.tex` | The manuscript source the checker compares against |
+| `manuscript/field_space_paper2.tex` | The manuscript source (draft 18) the checker compares against |
+| `manuscript/field_space_paper2_refs.bib`, `manuscript/figures/` | Bibliography and figure files; the manuscript compiles from `manuscript/` with `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` |
 | `run_all.sh` | Driver: stages 1–11 below, then `verify.py` |
 
 **Input arrays are not included.** The per-configuration binned correlators (`data/`: neutron spin sets, Δ⁰, common configuration list; `data_dec/`: Δ⁺, Δ⁺⁺, Δ⁻ and proton) are available from the authors on reasonable request. `run_all.sh` checks them against `inputs/SHA256SUMS` before it runs anything.
@@ -64,6 +65,7 @@ Status for the submitted version (2026-11-13), Python 3.13, numpy 2.5.3, scipy 1
 
 - **Everything except the mock ensembles** was rerun from the input arrays in an empty work directory with `run_all.sh`. All 89 non-mock data outputs are byte-identical to `reference_outputs/`. The three figures are pixel-identical; only the PDF timestamps differ. `verify.py` passes all 15 checks.
 - **Draft 17 (2026-12-11).** Figures 1–3 were regenerated with revised labels (Fig. 1 now takes its null-test p-values from the exact-minimum fits, as Table III does, and shows the robust spread), `summarize_step2.py` adds the robust-spread columns, and `time_field_check.py` was added. `verify.py` gained a check of the numbers quoted in the text and passes all 16 checks against the draft 17 manuscript. All other outputs are unchanged.
+- **Draft 18 (2026-12-11).** Wording-only revision of the manuscript (Sec. IV F/G, Sec. V; no numbers changed). The included source is draft 18, and `verify.py` passes all 16 checks against it. The bibliography and figure files were added under `manuscript/` so the source compiles on its own.
 - **Mock ensembles.** Four mocks from each of the 39 mock sets (156 mocks) were regenerated from their seeds, and the neutron-only fits were redone on four mocks from each of the 36 sets that have them (144 mocks). All are bit-identical.
 
 ## Licence

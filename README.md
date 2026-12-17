@@ -2,7 +2,7 @@
 
 Scripts and derived outputs for
 
-> S. Moerschbacher and F. X. Lee, *Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD* (2026).
+> S. Moerschbacher and F. X. Lee, *Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD*, arXiv:2612.23631 [hep-lat] (2026), https://arxiv.org/abs/2612.23631.
 
 Every table and figure in the paper can be regenerated from the binned correlator arrays with one command. A checker then compares each printed number with the manuscript.
 
